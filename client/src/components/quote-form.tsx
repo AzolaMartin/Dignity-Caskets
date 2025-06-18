@@ -11,7 +11,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { useCreateQuote } from "@/hooks/use-quotes";
-import { Layers, Shield } from "lucide-react";
+import MeasurementForm from "@/components/measurement-form";
+import { Layers, Shield, Palette } from "lucide-react";
 
 const quoteFormSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
@@ -20,6 +21,8 @@ const quoteFormSchema = z.object({
   phone: z.string().min(10, "Valid phone number is required"),
   funeralHome: z.string().min(1, "Funeral home name is required"),
   casketType: z.string().min(1, "Please select a casket type"),
+  selectedColor: z.string().optional(),
+  customMeasurements: z.string().optional(),
   notes: z.string().optional(),
 });
 
@@ -38,6 +41,8 @@ export default function QuoteForm() {
       phone: "",
       funeralHome: "",
       casketType: "",
+      selectedColor: "",
+      customMeasurements: "",
       notes: "",
     },
   });
@@ -167,6 +172,37 @@ export default function QuoteForm() {
 
             <FormField
               control={form.control}
+              name="selectedColor"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="flex items-center">
+                    <Palette className="h-4 w-4 mr-2" />
+                    Preferred Color (Optional)
+                  </FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select preferred color" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="silver">Silver/Gray</SelectItem>
+                      <SelectItem value="white">White</SelectItem>
+                      <SelectItem value="black">Black</SelectItem>
+                      <SelectItem value="bronze">Bronze/Copper</SelectItem>
+                      <SelectItem value="blue">Navy/Steel Blue</SelectItem>
+                      <SelectItem value="mahogany">Mahogany</SelectItem>
+                      <SelectItem value="cherry">Cherry Wood</SelectItem>
+                      <SelectItem value="oak">Natural Oak</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
               name="notes"
               render={({ field }) => (
                 <FormItem>
@@ -181,6 +217,13 @@ export default function QuoteForm() {
                   <FormMessage />
                 </FormItem>
               )}
+            />
+
+            <MeasurementForm 
+              onMeasurementsChange={(measurements) => 
+                form.setValue("customMeasurements", measurements)
+              }
+              initialMeasurements={form.watch("customMeasurements")}
             />
 
             <Button 

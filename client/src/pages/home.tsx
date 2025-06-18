@@ -96,7 +96,7 @@ export default function Home() {
               </div>
               <div className="lg:pl-8">
                 <img 
-                  src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                  src="https://images.unsplash.com/photo-1634825556187-6bf4c3f72e22?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
                   alt="Elegant memorial casket display" 
                   className="rounded-xl shadow-lg w-full h-auto" 
                 />

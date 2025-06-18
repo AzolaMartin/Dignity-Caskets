@@ -23,6 +23,8 @@ export const quotes = pgTable("quotes", {
   phone: text("phone").notNull(),
   funeralHome: text("funeral_home").notNull(),
   casketType: text("casket_type").notNull(),
+  selectedColor: text("selected_color"),
+  customMeasurements: text("custom_measurements"),
   notes: text("notes"),
   createdAt: text("created_at").notNull(),
 });
