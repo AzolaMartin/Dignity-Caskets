@@ -1,0 +1,255 @@
+import { useState } from "react";
+import { useParams, Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import Header from "@/components/header";
+import Footer from "@/components/footer";
+import { useProduct } from "@/hooks/use-products";
+import { ArrowLeft, Heart, Truck, Shield, Star, Phone } from "lucide-react";
+
+export default function ProductDetails() {
+  const params = useParams();
+  const productId = parseInt(params.id as string);
+  const { data: product, isLoading, error } = useProduct(productId);
+  const [selectedColor, setSelectedColor] = useState("");
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-slate-50">
+        <Header />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="animate-pulse">
+            <div className="h-8 bg-slate-200 rounded w-32 mb-8" />
+            <div className="grid lg:grid-cols-2 gap-12">
+              <div className="h-96 bg-slate-200 rounded-xl" />
+              <div className="space-y-4">
+                <div className="h-8 bg-slate-200 rounded" />
+                <div className="h-6 bg-slate-200 rounded w-3/4" />
+                <div className="h-20 bg-slate-200 rounded" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (error || !product) {
+    return (
+      <div className="min-h-screen bg-slate-50">
+        <Header />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <Card>
+            <CardContent className="p-12 text-center">
+              <h1 className="text-2xl font-bold text-slate-800 mb-4">Product Not Found</h1>
+              <p className="text-slate-600 mb-8">The product you're looking for doesn't exist.</p>
+              <Button asChild>
+                <Link href="/catalog">
+                  <ArrowLeft className="h-4 w-4 mr-2" />
+                  Back to Catalog
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  const price = parseFloat(product.price);
+  const originalPrice = parseFloat(product.originalPrice);
+  const savings = Math.round(((originalPrice - price) / originalPrice) * 100);
+  const totalSavings = originalPrice - price;
+
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <Header />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <Button asChild variant="ghost" className="mb-8">
+          <Link href="/catalog">
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Catalog
+          </Link>
+        </Button>
+
+        <div className="grid lg:grid-cols-2 gap-12">
+          {/* Product Image */}
+          <div>
+            <img 
+              src={product.imageUrl} 
+              alt={product.name}
+              className="w-full rounded-xl shadow-lg"
+            />
+          </div>
+
+          {/* Product Details */}
+          <div>
+            <div className="mb-4">
+              <Badge variant="secondary" className="mb-2">
+                {product.category === 'metal' ? 'Metal Casket' : 'Wood Casket'}
+              </Badge>
+              <h1 className="text-4xl font-bold text-slate-800 mb-2">{product.name}</h1>
+              <p className="text-xl text-slate-600">{product.description}</p>
+            </div>
+
+            {/* Pricing */}
+            <div className="bg-white p-6 rounded-xl border mb-6">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <span className="text-3xl font-bold text-green-600">${price.toLocaleString()}</span>
+                  <span className="text-xl text-slate-500 line-through ml-3">${originalPrice.toLocaleString()}</span>
+                </div>
+                <Badge className="bg-green-100 text-green-800 text-lg px-3 py-1">
+                  {savings}% Off
+                </Badge>
+              </div>
+              <div className="text-lg font-semibold text-green-700">
+                You save: ${totalSavings.toLocaleString()}
+              </div>
+            </div>
+
+            {/* Product Specifications */}
+            <Card className="mb-6">
+              <CardContent className="p-6">
+                <h3 className="text-xl font-semibold text-slate-800 mb-4">Specifications</h3>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <span className="text-slate-600">Material:</span>
+                    <span className="ml-2 font-medium">{product.material}</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-600">Category:</span>
+                    <span className="ml-2 font-medium capitalize">{product.category}</span>
+                  </div>
+                  <div className="col-span-2">
+                    <span className="text-slate-600">Available Colors:</span>
+                    <span className="ml-2 font-medium">{product.colors.join(", ")}</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Color Selection */}
+            <Card className="mb-6">
+              <CardContent className="p-6">
+                <h3 className="text-xl font-semibold text-slate-800 mb-4">Select Color</h3>
+                <div className="grid grid-cols-2 gap-3">
+                  {product.colors.map((color) => (
+                    <Button
+                      key={color}
+                      variant={selectedColor === color ? "default" : "outline"}
+                      onClick={() => setSelectedColor(color)}
+                      className="h-12"
+                    >
+                      {color}
+                    </Button>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Action Buttons */}
+            <div className="space-y-4 mb-8">
+              <Button size="lg" className="w-full">
+                <Phone className="h-4 w-4 mr-2" />
+                Request Quote for This Casket
+              </Button>
+              <Button variant="outline" size="lg" className="w-full">
+                <Heart className="h-4 w-4 mr-2" />
+                Save to Favorites
+              </Button>
+            </div>
+
+            {/* Features */}
+            <div className="grid grid-cols-3 gap-4 text-center">
+              <div className="flex flex-col items-center">
+                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-2">
+                  <Truck className="h-6 w-6 text-blue-600" />
+                </div>
+                <span className="text-sm font-medium text-slate-800">Next Day</span>
+                <span className="text-xs text-slate-600">Delivery</span>
+              </div>
+              
+              <div className="flex flex-col items-center">
+                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-2">
+                  <Shield className="h-6 w-6 text-green-600" />
+                </div>
+                <span className="text-sm font-medium text-slate-800">Quality</span>
+                <span className="text-xs text-slate-600">Guaranteed</span>
+              </div>
+              
+              <div className="flex flex-col items-center">
+                <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mb-2">
+                  <Star className="h-6 w-6 text-yellow-600" />
+                </div>
+                <span className="text-sm font-medium text-slate-800">5-Star</span>
+                <span className="text-xs text-slate-600">Service</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Additional Information */}
+        <section className="mt-16">
+          <div className="grid md:grid-cols-2 gap-12">
+            <Card>
+              <CardContent className="p-8">
+                <h3 className="text-2xl font-bold text-slate-800 mb-4">Why Choose This Casket?</h3>
+                <ul className="space-y-3 text-slate-600">
+                  <li className="flex items-start">
+                    <span className="text-green-600 mr-2">•</span>
+                    Premium construction with attention to detail
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-600 mr-2">•</span>
+                    Available in multiple color options
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-600 mr-2">•</span>
+                    Meets all industry standards and regulations
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-600 mr-2">•</span>
+                    Includes all necessary hardware and components
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-600 mr-2">•</span>
+                    Personalization options available
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-8">
+                <h3 className="text-2xl font-bold text-slate-800 mb-4">Delivery & Support</h3>
+                <div className="space-y-4 text-slate-600">
+                  <p>
+                    We provide white-glove delivery service directly to your chosen funeral home. Our experienced team ensures careful handling and timely arrival.
+                  </p>
+                  <Separator />
+                  <div>
+                    <h4 className="font-semibold text-slate-800 mb-2">Included Services:</h4>
+                    <ul className="space-y-1">
+                      <li>• Professional delivery and setup</li>
+                      <li>• Quality inspection upon arrival</li>
+                      <li>• 24/7 customer support</li>
+                      <li>• Satisfaction guarantee</li>
+                    </ul>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+      </div>
+
+      <Footer />
+    </div>
+  );
+}
