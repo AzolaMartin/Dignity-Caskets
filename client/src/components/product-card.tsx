@@ -15,11 +15,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-shadow">
-      <img 
-        src={product.imageUrl} 
-        alt={product.name}
-        className="w-full h-48 object-cover"
-      />
+      
       <CardContent className="p-6">
         <h4 className="text-xl font-semibold text-slate-800 mb-2">{product.name}</h4>
         <p className="text-slate-600 mb-4">{product.description}</p>
