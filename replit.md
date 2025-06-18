@@ -108,6 +108,12 @@ This is a full-stack e-commerce platform for selling caskets at discounted price
 
 ## Changelog
 - June 18, 2025. Initial setup
+- June 18, 2025. Added actual casket images replacing placeholders:
+  - Elegant Silver Metal casket image
+  - Mahogany Wood casket image  
+  - Pure White Metal casket image
+  - Memorial display casket for hero section
+  - Configured server to serve uploaded assets from attached_assets folder
 
 ## User Preferences
 
