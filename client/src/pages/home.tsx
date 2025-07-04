@@ -112,7 +112,7 @@ export default function Home() {
           <div className="text-center mb-12">
             <h3 className="text-3xl font-bold text-slate-800 mb-4">Why Choose Discount Caskets?</h3>
             <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-              Founded by a former funeral home director who recognized industry corruption and excessive markups
+              We offer high quality caskets at affordable prices with fast delivery and compassionate service.
             </p>
           </div>
           
@@ -134,7 +134,7 @@ export default function Home() {
                 <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Truck className="h-8 w-8 text-blue-600" />
                 </div>
-                <h4 className="text-xl font-semibold text-slate-800 mb-3">Next Day Delivery</h4>
+                <h4 className="text-xl font-semibold text-slate-800 mb-3">Priority Shipping</h4>
                 <p className="text-slate-600">
                   Fast, reliable delivery to any funeral home within the continental United States.
                 </p>
@@ -178,7 +178,7 @@ export default function Home() {
                 <CardContent className="p-6">
                   <h4 className="text-xl font-semibold text-slate-800 mb-2">Did You Know?</h4>
                   <p className="text-slate-600">
-                    The casket is typically the most expensive item besides the plot. The most commonly selected caskets sell for between $3,000 and $5,000. We provide the same caskets for 50-70% less.
+                    The casket is typically the most expensive item besides the plot. The most commonly selected caskets sell for between $5,000 and $9,000. We provide the same caskets for 50-70% less.
                   </p>
                 </CardContent>
               </Card>
