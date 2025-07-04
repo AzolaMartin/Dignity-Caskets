@@ -34,7 +34,7 @@ const colorGuide = [
   {
     name: "Blue Tones",
     description: "Represents serenity and tranquility. Often chosen to honor veterans or those who served their community.",
-    color: "bg-blue-600",
+    color: "bg-blue-900",
   },
   {
     name: "Wood Tones",
