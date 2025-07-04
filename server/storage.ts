@@ -49,7 +49,7 @@ export class MemStorage implements IStorage {
         material: "Steel",
         colors: ["Silver", "Gray"],
         imageUrl: "/attached_assets/Silver Casket_1750278658159.webp",
-        featured: true,
+        featured: false,
       },
       {
         id: 2,
@@ -61,7 +61,7 @@ export class MemStorage implements IStorage {
         material: "Mahogany",
         colors: ["Mahogany", "Brown"],
         imageUrl: "/attached_assets/Mahogany Wood_1750278648707.webp",
-        featured: true,
+        featured: false,
       },
       {
         id: 3,
@@ -73,7 +73,7 @@ export class MemStorage implements IStorage {
         material: "Steel",
         colors: ["White"],
         imageUrl: "/attached_assets/Pure White Metal Casket_1750278637271.webp",
-        featured: true,
+        featured: false,
       },
       {
         id: 4,
@@ -97,7 +97,7 @@ export class MemStorage implements IStorage {
         material: "Steel",
         colors: ["Bronze", "Copper"],
         imageUrl: "https://images.unsplash.com/photo-1544027993-37dbfe43562a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        featured: false,
+        featured: true,
       },
       {
         id: 6,
@@ -121,7 +121,7 @@ export class MemStorage implements IStorage {
         material: "Steel",
         colors: ["Black"],
         imageUrl: "https://images.unsplash.com/photo-1607344645866-009c7d0435c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        featured: false,
+        featured: true,
       },
       {
         id: 8,
@@ -133,7 +133,7 @@ export class MemStorage implements IStorage {
         material: "Steel",
         colors: ["Navy Blue", "Steel Blue"],
         imageUrl: "https://images.unsplash.com/photo-1634825556187-6bf4c3f72e22?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        featured: false,
+        featured: true,
       },
       {
         id: 9,
