@@ -29,7 +29,7 @@ const colorGuide = [
   {
     name: "Bronze/Copper",
     description: "Symbolizes timelessness and warmth. These earth tones represent stability and enduring love.",
-    color: "bg-amber-600",
+    color: "bg-amber-800",
   },
   {
     name: "Blue Tones",
