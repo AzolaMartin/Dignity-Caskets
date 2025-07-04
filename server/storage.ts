@@ -96,7 +96,7 @@ export class MemStorage implements IStorage {
         category: "metal",
         material: "Steel",
         colors: ["Bronze", "Copper"],
-        imageUrl: "https://images.unsplash.com/photo-1544027993-37dbfe43562a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        imageUrl: "/attached_assets/IMG_5713_1751668021898.jpeg",
         featured: true,
       },
       {
@@ -120,7 +120,7 @@ export class MemStorage implements IStorage {
         category: "metal",
         material: "Steel",
         colors: ["Black"],
-        imageUrl: "https://images.unsplash.com/photo-1607344645866-009c7d0435c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        imageUrl: "/attached_assets/IMG_4098_1751668021900.jpeg",
         featured: true,
       },
       {
@@ -132,7 +132,7 @@ export class MemStorage implements IStorage {
         category: "metal",
         material: "Steel",
         colors: ["Navy Blue", "Steel Blue"],
-        imageUrl: "https://images.unsplash.com/photo-1634825556187-6bf4c3f72e22?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        imageUrl: "/attached_assets/IMG_3385_1751668021901.jpeg",
         featured: true,
       },
       {
