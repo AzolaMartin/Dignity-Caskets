@@ -108,7 +108,7 @@ export class MemStorage implements IStorage {
         category: "metal",
         material: "Steel",
         colors: ["White", "Pink", "Rose Gold"],
-        imageUrl: "/attached_assets/Pure White Metal Casket_1750278637271.webp",
+        imageUrl: "/attached_assets/AtlasWhite_PinkwithRoseGoldMain_1_1765086338590.webp",
         featured: false,
       },
     ];
