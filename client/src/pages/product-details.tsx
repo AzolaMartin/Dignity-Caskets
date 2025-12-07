@@ -7,7 +7,7 @@ import { Separator } from "@/components/ui/separator";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { useProduct } from "@/hooks/use-products";
-import { ArrowLeft, Heart, Truck, Shield, Star, Phone } from "lucide-react";
+import { ArrowLeft, Heart, Truck, Shield, Star, Phone, CreditCard } from "lucide-react";
 
 export default function ProductDetails() {
   const params = useParams();
@@ -155,13 +155,20 @@ export default function ProductDetails() {
 
             {/* Action Buttons */}
             <div className="space-y-4 mb-8">
-              <Button size="lg" className="w-full">
+              <Button 
+                asChild 
+                size="lg" 
+                className="w-full bg-amber-700 hover:bg-amber-800"
+                data-testid="button-buy-now"
+              >
+                <Link href={`/checkout?productId=${product.id}&productName=${encodeURIComponent(product.name)}&amount=${price}`}>
+                  <CreditCard className="h-4 w-4 mr-2" />
+                  Buy Now - ${price.toLocaleString()}
+                </Link>
+              </Button>
+              <Button size="lg" className="w-full" variant="outline">
                 <Phone className="h-4 w-4 mr-2" />
                 Request Quote for This Casket
-              </Button>
-              <Button variant="outline" size="lg" className="w-full">
-                <Heart className="h-4 w-4 mr-2" />
-                Save to Favorites
               </Button>
             </div>
 
