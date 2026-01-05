@@ -200,8 +200,8 @@ export default function ProductDetails() {
                 <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-2">
                   <Truck className="h-6 w-6 text-blue-600" />
                 </div>
-                <span className="text-sm font-medium text-slate-800">Next Day</span>
-                <span className="text-xs text-slate-600">Delivery</span>
+                <span className="text-sm font-medium text-slate-800">Shipping</span>
+                <span className="text-xs text-slate-600">Quick Delivery</span>
               </div>
               
               <div className="flex flex-col items-center">
