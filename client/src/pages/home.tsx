@@ -6,7 +6,6 @@ import { Badge } from "@/components/ui/badge";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import ProductCard from "@/components/product-card";
-import QuoteForm from "@/components/quote-form";
 import { useProducts } from "@/hooks/use-products";
 import { Search, GraduationCap, DollarSign, Truck, Heart, Star } from "lucide-react";
 
@@ -305,13 +304,6 @@ export default function Home() {
               </Card>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-16 bg-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <QuoteForm />
         </div>
       </section>
 
