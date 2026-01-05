@@ -35,11 +35,6 @@ const colorGuide = [
     description: "Represents serenity and tranquility. Often chosen to honor veterans or those who served their community.",
     color: "bg-blue-900",
   },
-  {
-    name: "Wood Tones",
-    description: "Natural wood represents traditional beauty, growth, and the cycle of life. Each grain tells a story.",
-    color: "bg-amber-800",
-  },
 ];
 
 const testimonials = [
@@ -265,9 +260,22 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {colorGuide.map((color, index) => (
+          {/* Top row - 3 colors */}
+          <div className="grid md:grid-cols-3 gap-8 mb-8">
+            {colorGuide.slice(0, 3).map((color, index) => (
               <Card key={index}>
+                <CardContent className="p-6">
+                  <div className={`w-12 h-12 ${color.color} rounded-full mb-4`}></div>
+                  <h4 className="text-xl font-semibold text-slate-800 mb-3">{color.name}</h4>
+                  <p className="text-slate-600">{color.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          {/* Bottom row - 2 colors centered */}
+          <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+            {colorGuide.slice(3, 5).map((color, index) => (
+              <Card key={index + 3}>
                 <CardContent className="p-6">
                   <div className={`w-12 h-12 ${color.color} rounded-full mb-4`}></div>
                   <h4 className="text-xl font-semibold text-slate-800 mb-3">{color.name}</h4>
