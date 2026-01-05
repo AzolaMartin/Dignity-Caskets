@@ -70,7 +70,7 @@ export default function Home() {
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
                 <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6 leading-tight">
-                  Dignified, Affordable Memorial Products
+                  Dignified, Affordable Memorial Caskets
                 </h2>
                 <p className="text-xl text-slate-600 mb-8 leading-relaxed">
                   Our mission is to provide affordable, dignified, and high-quality casket options to families during their time of need. We believe that honoring a loved one should not come with financial hardship.
