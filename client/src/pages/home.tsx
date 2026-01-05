@@ -7,7 +7,7 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import ProductCard from "@/components/product-card";
 import { useProducts } from "@/hooks/use-products";
-import { Search, GraduationCap, DollarSign, Truck, Heart, Star } from "lucide-react";
+import { Search, GraduationCap, DollarSign, Truck, Heart, Star, Shield } from "lucide-react";
 
 const colorGuide = [
   {
@@ -110,7 +110,7 @@ export default function Home() {
             </p>
           </div>
           
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <Card className="text-center p-6 hover:shadow-md transition-shadow">
               <CardContent className="pt-6">
                 <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -143,6 +143,18 @@ export default function Home() {
                 <h4 className="text-xl font-semibold text-slate-800 mb-3">Compassionate Service</h4>
                 <p className="text-slate-600">
                   Transparent pricing and caring support during your family's time of need.
+                </p>
+              </CardContent>
+            </Card>
+            
+            <Card className="text-center p-6 hover:shadow-md transition-shadow">
+              <CardContent className="pt-6">
+                <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Shield className="h-8 w-8 text-amber-600" />
+                </div>
+                <h4 className="text-xl font-semibold text-slate-800 mb-3">FTC Compliant</h4>
+                <p className="text-slate-600">
+                  All caskets are FTC compliant, ensuring your rights and protections are fully upheld.
                 </p>
               </CardContent>
             </Card>
