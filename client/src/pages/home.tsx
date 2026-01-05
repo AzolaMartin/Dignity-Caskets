@@ -203,7 +203,7 @@ export default function Home() {
                   <div className="space-y-3">
                     <div className="flex justify-between items-center">
                       <span className="text-slate-600">Funeral Home Price</span>
-                      <span className="text-lg font-semibold text-red-600">$4,000</span>
+                      <span className="text-lg font-semibold text-red-600">$5,000</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-slate-600">Our Price</span>
