@@ -40,7 +40,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
         
         <Button asChild className="w-full">
-          <Link href={`/product/${product.id}`}>
+          <Link href={`/product/${product.id}`} onClick={() => window.scrollTo(0, 0)}>
             View Details
           </Link>
         </Button>
