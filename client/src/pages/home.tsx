@@ -309,7 +309,7 @@ export default function Home() {
 
       {/* Contact Section */}
       <section id="contact" className="py-16 bg-slate-100">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h3 className="text-3xl font-bold text-slate-800 mb-4">Contact Us</h3>
             <p className="text-xl text-slate-600">
@@ -317,7 +317,7 @@ export default function Home() {
             </p>
           </div>
           
-          <Card>
+          <Card className="mb-8">
             <CardContent className="p-8">
               <div className="grid md:grid-cols-3 gap-8">
                 <div className="text-center">
@@ -346,6 +346,69 @@ export default function Home() {
                   <p className="text-slate-600 text-sm mb-1">Continental United States</p>
                   <p className="text-primary font-medium">Next-day delivery available</p>
                 </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Custom Circumstances Section */}
+          <Card>
+            <CardContent className="p-8">
+              <div className="text-center mb-6">
+                <h4 className="text-2xl font-bold text-slate-800 mb-2">Custom Sizing Available</h4>
+                <p className="text-slate-600">
+                  For custom circumstances, we offer oversized caskets to ensure a dignified fit. 
+                  Enter the measurements below and we'll help you find the right option.
+                </p>
+              </div>
+              
+              <div className="max-w-md mx-auto">
+                <div className="grid grid-cols-2 gap-4 mb-6">
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-2">
+                      Height
+                    </label>
+                    <div className="flex">
+                      <input 
+                        type="number" 
+                        placeholder="5" 
+                        className="w-full px-3 py-2 border border-slate-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-primary"
+                        data-testid="input-height-feet"
+                      />
+                      <span className="px-3 py-2 bg-slate-100 border border-l-0 border-slate-300 text-slate-600">ft</span>
+                      <input 
+                        type="number" 
+                        placeholder="10" 
+                        className="w-16 px-3 py-2 border border-l-0 border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary"
+                        data-testid="input-height-inches"
+                      />
+                      <span className="px-3 py-2 bg-slate-100 border border-l-0 border-slate-300 rounded-r-md text-slate-600">in</span>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-slate-700 mb-2">
+                      Weight
+                    </label>
+                    <div className="flex">
+                      <input 
+                        type="number" 
+                        placeholder="180" 
+                        className="w-full px-3 py-2 border border-slate-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-primary"
+                        data-testid="input-weight"
+                      />
+                      <span className="px-3 py-2 bg-slate-100 border border-l-0 border-slate-300 rounded-r-md text-slate-600">lbs</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <p className="text-sm text-slate-500 text-center mb-4">
+                  Standard caskets accommodate up to 6'4" and 300 lbs. For larger sizes, please call us for custom options.
+                </p>
+                
+                <Button className="w-full" data-testid="button-contact-sizing">
+                  <Heart className="h-4 w-4 mr-2" />
+                  Contact Us About Custom Sizing
+                </Button>
               </div>
             </CardContent>
           </Card>
