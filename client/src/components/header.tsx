@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Heart, Phone, Menu } from "lucide-react";
+import { Heart, ShoppingCart, Menu } from "lucide-react";
 
 export default function Header() {
   const [location] = useLocation();
@@ -58,8 +58,8 @@ export default function Header() {
 
           <div className="flex items-center space-x-4">
             <Button className="hidden sm:flex">
-              <Phone className="h-4 w-4 mr-2" />
-              Get Quote
+              <ShoppingCart className="h-4 w-4 mr-2" />
+              Cart
             </Button>
             
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -84,8 +84,8 @@ export default function Header() {
                     </Link>
                   ))}
                   <Button className="mt-4">
-                    <Phone className="h-4 w-4 mr-2" />
-                    Get Quote
+                    <ShoppingCart className="h-4 w-4 mr-2" />
+                    Cart
                   </Button>
                 </nav>
               </SheetContent>
