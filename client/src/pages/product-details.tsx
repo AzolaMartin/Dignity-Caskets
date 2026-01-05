@@ -216,8 +216,8 @@ export default function ProductDetails() {
                 <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mb-2">
                   <Star className="h-6 w-6 text-yellow-600" />
                 </div>
-                <span className="text-sm font-medium text-slate-800">5-Star</span>
-                <span className="text-xs text-slate-600">Service</span>
+                <span className="text-sm font-medium text-slate-800">Feedback</span>
+                <span className="text-xs text-slate-600">5-Star Service</span>
               </div>
             </div>
           </div>
