@@ -13,6 +13,7 @@ export default function Header() {
     { name: "Catalog", href: "/catalog" },
     { name: "Education", href: "/#education" },
     { name: "Color Guide", href: "/#colors" },
+    { name: "Contact", href: "/#contact" },
   ];
 
   const handleNavClick = (e: React.MouseEvent, href: string) => {

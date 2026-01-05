@@ -307,6 +307,51 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Contact Section */}
+      <section id="contact" className="py-16 bg-slate-100">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h3 className="text-3xl font-bold text-slate-800 mb-4">Contact Us</h3>
+            <p className="text-xl text-slate-600">
+              We're here to help during this difficult time
+            </p>
+          </div>
+          
+          <Card>
+            <CardContent className="p-8">
+              <div className="grid md:grid-cols-3 gap-8">
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Heart className="h-5 w-5 text-primary" />
+                  </div>
+                  <h5 className="font-semibold text-slate-800 mb-1">Phone Support</h5>
+                  <p className="text-slate-600 text-sm mb-1">Available 24/7</p>
+                  <p className="text-primary font-medium">1-800-CASKETS</p>
+                </div>
+
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Heart className="h-5 w-5 text-primary" />
+                  </div>
+                  <h5 className="font-semibold text-slate-800 mb-1">Email Support</h5>
+                  <p className="text-slate-600 text-sm mb-1">Response within 2 hours</p>
+                  <p className="text-primary font-medium">support@discountcaskets.com</p>
+                </div>
+
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Truck className="h-5 w-5 text-primary" />
+                  </div>
+                  <h5 className="font-semibold text-slate-800 mb-1">Delivery Coverage</h5>
+                  <p className="text-slate-600 text-sm mb-1">Continental United States</p>
+                  <p className="text-primary font-medium">Next-day delivery available</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );
