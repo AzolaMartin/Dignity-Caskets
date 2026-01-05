@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useParams, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -9,11 +8,43 @@ import Footer from "@/components/footer";
 import { useProduct } from "@/hooks/use-products";
 import { ArrowLeft, Heart, Truck, Shield, Star, Phone, CreditCard } from "lucide-react";
 
+const colorMeanings: Record<string, { name: string; description: string }> = {
+  silver: {
+    name: "Silver/Gray",
+    description: "Represents dignity, elegance, and sophistication. A timeless choice that conveys respect and honor.",
+  },
+  white: {
+    name: "White",
+    description: "Symbolizes purity, peace, and innocence. Often chosen for those who lived a life of faith and virtue.",
+  },
+  black: {
+    name: "Black",
+    description: "Represents formality, strength, and respect. A classic choice that conveys solemnity and reverence.",
+  },
+  copper: {
+    name: "Bronze/Copper",
+    description: "Symbolizes timelessness and warmth. These earth tones represent stability and enduring love.",
+  },
+  blue: {
+    name: "Blue Tones",
+    description: "Represents serenity and tranquility. Often chosen to honor veterans or those who served their community.",
+  },
+};
+
+function getColorMeaning(productName: string): { name: string; description: string } | null {
+  const nameLower = productName.toLowerCase();
+  if (nameLower.includes("silver")) return colorMeanings.silver;
+  if (nameLower.includes("white")) return colorMeanings.white;
+  if (nameLower.includes("black")) return colorMeanings.black;
+  if (nameLower.includes("copper")) return colorMeanings.copper;
+  if (nameLower.includes("blue")) return colorMeanings.blue;
+  return null;
+}
+
 export default function ProductDetails() {
   const params = useParams();
   const productId = parseInt(params.id as string);
   const { data: product, isLoading, error } = useProduct(productId);
-  const [selectedColor, setSelectedColor] = useState("");
 
   if (isLoading) {
     return (
@@ -134,24 +165,15 @@ export default function ProductDetails() {
               </CardContent>
             </Card>
 
-            {/* Color Selection */}
-            <Card className="mb-6">
-              <CardContent className="p-6">
-                <h3 className="text-xl font-semibold text-slate-800 mb-4">Select Color</h3>
-                <div className="grid grid-cols-2 gap-3">
-                  {product.colors.map((color) => (
-                    <Button
-                      key={color}
-                      variant={selectedColor === color ? "default" : "outline"}
-                      onClick={() => setSelectedColor(color)}
-                      className="h-12"
-                    >
-                      {color}
-                    </Button>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+            {/* Color Meaning */}
+            {getColorMeaning(product.name) && (
+              <Card className="mb-6">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-semibold text-slate-800 mb-4">Color Meaning</h3>
+                  <p className="text-slate-600">{getColorMeaning(product.name)?.description}</p>
+                </CardContent>
+              </Card>
+            )}
 
             {/* Action Buttons */}
             <div className="space-y-4 mb-8">
