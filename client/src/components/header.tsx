@@ -16,12 +16,7 @@ export default function Header() {
   ];
 
   const handleNavClick = (e: React.MouseEvent, href: string) => {
-    if (href === "/") {
-      if (location === "/") {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    } else if (href.startsWith("/#")) {
+    if (href.startsWith("/#")) {
       const sectionId = href.substring(2);
       
       if (location === "/") {
