@@ -10,7 +10,7 @@ if (!process.env.STRIPE_SECRET_KEY) {
 }
 
 const stripe = process.env.STRIPE_SECRET_KEY 
-  ? new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: "2025-05-28.basil" })
+  ? new Stripe(process.env.STRIPE_SECRET_KEY)
   : null;
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -83,22 +83,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(500).json({ message: "Stripe is not configured" });
       }
       
-      const { amount, productName, productId } = req.body;
+      const { productId } = req.body;
       
-      if (!amount || typeof amount !== 'number') {
-        return res.status(400).json({ message: "Invalid amount" });
+      // Validate productId is required and is a number
+      if (!productId || typeof productId !== 'number' || productId <= 0) {
+        return res.status(400).json({ message: "Valid product ID is required" });
+      }
+      
+      // Fetch the product from storage to get authoritative pricing
+      const product = await storage.getProduct(productId);
+      if (!product) {
+        return res.status(404).json({ message: "Product not found" });
+      }
+      
+      // Use server-side price - never trust client-provided amounts
+      const amount = parseFloat(product.price);
+      if (isNaN(amount) || amount <= 0) {
+        return res.status(500).json({ message: "Invalid product price configuration" });
       }
       
       const paymentIntent = await stripe.paymentIntents.create({
         amount: Math.round(amount * 100), // Convert to cents
         currency: "usd",
         metadata: {
-          productName: productName || '',
-          productId: productId?.toString() || '',
+          productName: product.name,
+          productId: product.id.toString(),
         },
       });
       
-      res.json({ clientSecret: paymentIntent.client_secret });
+      res.json({ 
+        clientSecret: paymentIntent.client_secret,
+        productName: product.name,
+        amount: amount
+      });
     } catch (error: any) {
       console.error("Stripe error:", error);
       res.status(500).json({ message: "Error creating payment intent: " + error.message });

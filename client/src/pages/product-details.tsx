@@ -161,7 +161,7 @@ export default function ProductDetails() {
                 className="w-full bg-amber-700 hover:bg-amber-800"
                 data-testid="button-buy-now"
               >
-                <Link href={`/checkout?productId=${product.id}&productName=${encodeURIComponent(product.name)}&amount=${price}`}>
+                <Link href={`/checkout?productId=${product.id}`}>
                   <CreditCard className="h-4 w-4 mr-2" />
                   Buy Now - ${price.toLocaleString()}
                 </Link>

@@ -113,11 +113,11 @@ export default function Checkout() {
   const [clientSecret, setClientSecret] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+  const [productName, setProductName] = useState("");
+  const [amount, setAmount] = useState(0);
 
   const searchParams = new URLSearchParams(window.location.search);
   const productId = searchParams.get("productId");
-  const productName = searchParams.get("productName") || "Casket";
-  const amount = parseFloat(searchParams.get("amount") || "1849.99");
 
   useEffect(() => {
     if (!stripePromise) {
@@ -126,15 +126,22 @@ export default function Checkout() {
       return;
     }
 
+    if (!productId) {
+      setError("No product selected. Please select a product first.");
+      setIsLoading(false);
+      return;
+    }
+
+    // Only send productId - server fetches authoritative pricing
     apiRequest("POST", "/api/create-payment-intent", { 
-      amount,
-      productName,
-      productId: productId ? parseInt(productId) : undefined
+      productId: parseInt(productId)
     })
       .then((res) => res.json())
       .then((data) => {
         if (data.clientSecret) {
           setClientSecret(data.clientSecret);
+          setProductName(data.productName);
+          setAmount(data.amount);
         } else {
           setError(data.message || "Failed to initialize payment");
         }
@@ -144,7 +151,7 @@ export default function Checkout() {
         setError("Failed to connect to payment system");
         setIsLoading(false);
       });
-  }, [amount, productName, productId]);
+  }, [productId]);
 
   if (isLoading) {
     return (

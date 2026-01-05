@@ -16,11 +16,18 @@ export default function Header() {
     { name: "Contact", href: "/#contact" },
   ];
 
-  const scrollToSection = (href: string) => {
+  const handleNavClick = (e: React.MouseEvent, href: string) => {
     if (href.startsWith("/#")) {
-      const element = document.querySelector(href.substring(1));
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
+      const sectionId = href.substring(2);
+      
+      if (location === "/") {
+        e.preventDefault();
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      } else {
+        window.location.href = href;
       }
     }
   };
@@ -42,12 +49,7 @@ export default function Header() {
                 key={item.name}
                 href={item.href}
                 className="text-slate-600 hover:text-primary transition-colors"
-                onClick={(e) => {
-                  if (item.href.startsWith("/#")) {
-                    e.preventDefault();
-                    scrollToSection(item.href);
-                  }
-                }}
+                onClick={(e) => handleNavClick(e, item.href)}
               >
                 {item.name}
               </Link>
@@ -74,10 +76,7 @@ export default function Header() {
                       href={item.href}
                       className="text-slate-600 hover:text-primary transition-colors text-lg"
                       onClick={(e) => {
-                        if (item.href.startsWith("/#")) {
-                          e.preventDefault();
-                          scrollToSection(item.href);
-                        }
+                        handleNavClick(e, item.href);
                         setIsOpen(false);
                       }}
                     >
