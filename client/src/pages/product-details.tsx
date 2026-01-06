@@ -6,7 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { useProduct } from "@/hooks/use-products";
-import { ArrowLeft, Heart, Truck, Shield, Star, Phone, CreditCard } from "lucide-react";
+import { ArrowLeft, Heart, Truck, Shield, Star, CreditCard } from "lucide-react";
 
 const colorMeanings: Record<string, { name: string; description: string }> = {
   silver: {
@@ -183,10 +183,6 @@ export default function ProductDetails() {
                   <CreditCard className="h-4 w-4 mr-2" />
                   Buy Now - ${price.toLocaleString()}
                 </Link>
-              </Button>
-              <Button size="lg" className="w-full" variant="outline">
-                <Phone className="h-4 w-4 mr-2" />
-                Request Quote for This Casket
               </Button>
             </div>
 
