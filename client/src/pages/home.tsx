@@ -197,7 +197,7 @@ export default function Home() {
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-slate-600">Our Price</span>
-                      <span className="text-lg font-semibold text-green-600">$1,200</span>
+                      <span className="text-lg font-semibold text-green-600">$1,849.99</span>
                     </div>
                     <div className="border-t pt-2 flex justify-between items-center">
                       <span className="font-semibold text-slate-800">Your Savings</span>
