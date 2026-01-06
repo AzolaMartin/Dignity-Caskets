@@ -28,8 +28,6 @@ export default function Footer() {
             <h5 className="font-semibold mb-4">Support</h5>
             <ul className="space-y-2 text-slate-300">
               <li><a href="#colors" className="hover:text-white transition-colors">Color Guide</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Delivery Information</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">FAQ</a></li>
               <li><a href="#contact" className="hover:text-white transition-colors">Customer Service</a></li>
             </ul>
           </div>
