@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertQuoteSchema } from "@shared/schema";
+import { insertQuoteSchema, insertCustomSizeRequestSchema } from "@shared/schema";
 import { z } from "zod";
 import Stripe from "stripe";
 import OpenAI from "openai";
@@ -79,6 +79,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(quotes);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch quotes" });
+    }
+  });
+
+  // Custom size request routes
+  app.post("/api/custom-size-requests", async (req, res) => {
+    try {
+      const validatedData = insertCustomSizeRequestSchema.parse(req.body);
+      const request = await storage.createCustomSizeRequest(validatedData);
+      res.status(201).json(request);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ 
+          message: "Invalid request data", 
+          errors: error.errors 
+        });
+      }
+      res.status(500).json({ message: "Failed to create custom size request" });
+    }
+  });
+
+  app.get("/api/custom-size-requests", async (req, res) => {
+    try {
+      const requests = await storage.getCustomSizeRequests();
+      res.json(requests);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch custom size requests" });
     }
   });
 

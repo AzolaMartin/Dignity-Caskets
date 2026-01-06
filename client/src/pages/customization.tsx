@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Ruler, Phone, Mail } from "lucide-react";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function Customization() {
   const { toast } = useToast();
@@ -26,7 +27,8 @@ export default function Customization() {
     e.preventDefault();
     setIsSubmitting(true);
 
-    setTimeout(() => {
+    try {
+      await apiRequest("POST", "/api/custom-size-requests", formData);
       toast({
         title: "Custom Size Request Submitted",
         description: "We'll contact you within 24 hours to discuss your custom casket requirements.",
@@ -40,8 +42,15 @@ export default function Customization() {
         interiorDepth: "",
         additionalNotes: "",
       });
+    } catch (error) {
+      toast({
+        title: "Submission Failed",
+        description: "There was an error submitting your request. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
       setIsSubmitting(false);
-    }, 1000);
+    }
   };
 
   return (

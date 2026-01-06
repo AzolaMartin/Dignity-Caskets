@@ -1,4 +1,4 @@
-import { products, quotes, users, type Product, type Quote, type User, type InsertProduct, type InsertQuote, type InsertUser } from "@shared/schema";
+import { products, quotes, users, customSizeRequests, type Product, type Quote, type User, type InsertProduct, type InsertQuote, type InsertUser, type CustomSizeRequest, type InsertCustomSizeRequest } from "@shared/schema";
 
 export interface IStorage {
   // Product methods
@@ -16,23 +16,31 @@ export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  
+  // Custom size request methods
+  getCustomSizeRequests(): Promise<CustomSizeRequest[]>;
+  createCustomSizeRequest(request: InsertCustomSizeRequest): Promise<CustomSizeRequest>;
 }
 
 export class MemStorage implements IStorage {
   private products: Map<number, Product>;
   private quotes: Map<number, Quote>;
   private users: Map<number, User>;
+  private customSizeRequestsMap: Map<number, CustomSizeRequest>;
   private currentProductId: number;
   private currentQuoteId: number;
   private currentUserId: number;
+  private currentCustomSizeRequestId: number;
 
   constructor() {
     this.products = new Map();
     this.quotes = new Map();
     this.users = new Map();
+    this.customSizeRequestsMap = new Map();
     this.currentProductId = 1;
     this.currentQuoteId = 1;
     this.currentUserId = 1;
+    this.currentCustomSizeRequestId = 1;
     
     this.seedProducts();
   }
@@ -177,6 +185,22 @@ export class MemStorage implements IStorage {
     const user: User = { ...insertUser, id };
     this.users.set(id, user);
     return user;
+  }
+
+  // Custom size request methods
+  async getCustomSizeRequests(): Promise<CustomSizeRequest[]> {
+    return Array.from(this.customSizeRequestsMap.values());
+  }
+
+  async createCustomSizeRequest(insertRequest: InsertCustomSizeRequest): Promise<CustomSizeRequest> {
+    const id = this.currentCustomSizeRequestId++;
+    const request: CustomSizeRequest = { 
+      ...insertRequest, 
+      id, 
+      createdAt: new Date() 
+    };
+    this.customSizeRequestsMap.set(id, request);
+    return request;
   }
 }
 

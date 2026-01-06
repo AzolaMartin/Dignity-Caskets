@@ -85,3 +85,24 @@ export type Conversation = typeof conversations.$inferSelect;
 export type InsertConversation = z.infer<typeof insertConversationSchema>;
 export type Message = typeof messages.$inferSelect;
 export type InsertMessage = z.infer<typeof insertMessageSchema>;
+
+// Custom size requests
+export const customSizeRequests = pgTable("custom_size_requests", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone").notNull(),
+  interiorLength: text("interior_length").notNull(),
+  interiorWidth: text("interior_width").notNull(),
+  interiorDepth: text("interior_depth").notNull(),
+  additionalNotes: text("additional_notes"),
+  createdAt: timestamp("created_at").default(sql`CURRENT_TIMESTAMP`).notNull(),
+});
+
+export const insertCustomSizeRequestSchema = createInsertSchema(customSizeRequests).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type CustomSizeRequest = typeof customSizeRequests.$inferSelect;
+export type InsertCustomSizeRequest = z.infer<typeof insertCustomSizeRequestSchema>;
