@@ -35,8 +35,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
         
         <div className="mb-4">
-          <p className="text-sm text-slate-600 mb-1">Material: {product.material}</p>
-          <p className="text-sm text-slate-600">Colors: {product.colors.join(", ")}</p>
+          <p className="text-sm text-slate-600">Material: {product.material}</p>
         </div>
         
         <Button asChild className="w-full">
