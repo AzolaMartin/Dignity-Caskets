@@ -254,7 +254,7 @@ export default function Home() {
 
           <div className="text-center mt-12">
             <Button asChild size="lg">
-              <Link href="/catalog">
+              <Link href="/catalog" onClick={() => window.scrollTo(0, 0)}>
                 View Complete Catalog
               </Link>
             </Button>
