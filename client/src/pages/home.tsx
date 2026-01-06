@@ -73,7 +73,7 @@ export default function Home() {
                   Dignified, Affordable Memorial Caskets
                 </h2>
                 <p className="text-xl text-slate-600 mb-8 leading-relaxed">
-                  Our mission is to provide affordable, dignified, and high-quality casket options to families during their time of need. We believe that honoring a loved one should not come with financial hardship.
+                  Save thousands on a dignified casket—without compromising quality. Crafted by the same manufacturers trusted by local funeral homes and delivered directly to the funeral home of your choice.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Button asChild size="lg">
