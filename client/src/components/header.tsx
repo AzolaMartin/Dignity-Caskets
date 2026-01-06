@@ -59,9 +59,11 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center space-x-4">
-            <Button className="hidden sm:flex">
-              <ShoppingCart className="h-4 w-4 mr-2" />
-              Cart
+            <Button asChild className="hidden sm:flex">
+              <Link href="/cart" onClick={() => window.scrollTo(0, 0)}>
+                <ShoppingCart className="h-4 w-4 mr-2" />
+                Cart
+              </Link>
             </Button>
             
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -85,9 +87,11 @@ export default function Header() {
                       {item.name}
                     </Link>
                   ))}
-                  <Button className="mt-4">
-                    <ShoppingCart className="h-4 w-4 mr-2" />
-                    Cart
+                  <Button asChild className="mt-4">
+                    <Link href="/cart" onClick={() => window.scrollTo(0, 0)}>
+                      <ShoppingCart className="h-4 w-4 mr-2" />
+                      Cart
+                    </Link>
                   </Button>
                 </nav>
               </SheetContent>
