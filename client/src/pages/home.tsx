@@ -427,10 +427,12 @@ export default function Home() {
                   Standard caskets accommodate up to 6'4" and 300 lbs. For larger sizes, please call us for custom options.
                 </p>
                 
-                <Button className="w-full" data-testid="button-contact-sizing">
-                  <Heart className="h-4 w-4 mr-2" />
-                  Contact Us About Custom Sizing
-                </Button>
+                <Link href="/customization" onClick={() => window.scrollTo(0, 0)}>
+                  <Button className="w-full" data-testid="button-contact-sizing">
+                    <Heart className="h-4 w-4 mr-2" />
+                    Contact Us About Custom Sizing
+                  </Button>
+                </Link>
               </div>
             </CardContent>
           </Card>
