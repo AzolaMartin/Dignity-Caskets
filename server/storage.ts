@@ -41,7 +41,7 @@ export class MemStorage implements IStorage {
     const sampleProducts: Product[] = [
       {
         id: 1,
-        name: "Silver - White Interior",
+        name: "Silver",
         description: "Elegant silver exterior with pristine white interior lining",
         price: "1849.99",
         originalPrice: "4999.00",
@@ -53,7 +53,7 @@ export class MemStorage implements IStorage {
       },
       {
         id: 2,
-        name: "Black - White Interior",
+        name: "Black",
         description: "Classic black exterior with dignified white interior lining",
         price: "1849.99",
         originalPrice: "4999.00",
@@ -65,7 +65,7 @@ export class MemStorage implements IStorage {
       },
       {
         id: 3,
-        name: "Blue - Light Blue Interior",
+        name: "Blue",
         description: "Serene blue exterior with calming light blue interior lining",
         price: "1849.99",
         originalPrice: "4999.00",
@@ -77,7 +77,7 @@ export class MemStorage implements IStorage {
       },
       {
         id: 4,
-        name: "Copper - Tan Interior",
+        name: "Copper",
         description: "Warm copper exterior with elegant tan interior lining",
         price: "1849.99",
         originalPrice: "4999.00",
@@ -89,7 +89,7 @@ export class MemStorage implements IStorage {
       },
       {
         id: 5,
-        name: "White - White Interior (Gold Accent)",
+        name: "White",
         description: "Pure white exterior and interior with sophisticated gold accents",
         price: "1849.99",
         originalPrice: "4999.00",
@@ -101,7 +101,7 @@ export class MemStorage implements IStorage {
       },
       {
         id: 6,
-        name: "White - Pink Interior (Rose Gold Accents)",
+        name: "White-Rose",
         description: "Graceful white exterior with soft pink interior and rose gold accents",
         price: "1849.99",
         originalPrice: "4999.00",
