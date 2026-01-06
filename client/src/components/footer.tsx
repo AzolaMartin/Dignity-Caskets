@@ -9,6 +9,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center mb-4">
               <img src={logoImage} alt="Dignity Caskets" className="h-10" />
+              <span className="text-2xl font-bold text-white ml-2">Dignity Caskets</span>
             </div>
             <p className="text-slate-300">
               Providing dignified, affordable memorial products to families during their time of need.
