@@ -228,7 +228,7 @@ export default function ProductDetails() {
                   <Shield className="h-6 w-6 text-green-600" />
                 </div>
                 <span className="text-sm font-medium text-slate-800">Quality</span>
-                <span className="text-xs text-slate-600">FTC Compliant</span>
+                <Link href="/ftc-rights" onClick={() => window.scrollTo(0, 0)} className="text-xs text-primary hover:underline">FTC Compliant</Link>
               </div>
               
               <div className="flex flex-col items-center">

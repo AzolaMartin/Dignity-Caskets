@@ -9,6 +9,7 @@ import ProductDetails from "@/pages/product-details";
 import Checkout from "@/pages/checkout";
 import Cart from "@/pages/cart";
 import Feedback from "@/pages/feedback";
+import FtcRights from "@/pages/ftc-rights";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/checkout" component={Checkout} />
       <Route path="/cart" component={Cart} />
       <Route path="/feedback" component={Feedback} />
+      <Route path="/ftc-rights" component={FtcRights} />
       <Route component={NotFound} />
     </Switch>
   );
