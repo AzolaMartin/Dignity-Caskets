@@ -41,6 +41,7 @@ export default function Header() {
         <div className="flex justify-between items-center h-16">
           <Link href="/" className="flex items-center">
             <img src={logoImage} alt="Dignity Caskets" className="h-12" />
+            <span className="text-2xl font-bold text-primary ml-2">Dignity Caskets</span>
           </Link>
 
           <nav className="hidden md:flex space-x-8">
