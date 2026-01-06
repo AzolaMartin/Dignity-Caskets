@@ -1,39 +1,11 @@
-import { useState } from "react";
-import { useLocation } from "wouter";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import ProductCard from "@/components/product-card";
 import { useProducts } from "@/hooks/use-products";
 
-const categories = [
-  { id: "all", name: "All Caskets" },
-  { id: "metal", name: "Metal Caskets" },
-  { id: "wood", name: "Wood Caskets" },
-  { id: "premium", name: "Premium Collection" },
-];
-
 export default function Catalog() {
-  const [location, navigate] = useLocation();
-  const urlParams = new URLSearchParams(location.split('?')[1]);
-  const initialCategory = urlParams.get('category') || 'all';
-  
-  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
-  const { data: products, isLoading } = useProducts(selectedCategory === 'all' ? undefined : selectedCategory);
-
-  const handleCategoryChange = (categoryId: string) => {
-    setSelectedCategory(categoryId);
-    if (categoryId === 'all') {
-      navigate('/catalog');
-    } else {
-      navigate(`/catalog?category=${categoryId}`);
-    }
-  };
-
-  const filteredProducts = selectedCategory === 'premium' 
-    ? products?.filter(product => product.featured)
-    : products;
+  const { data: products, isLoading } = useProducts();
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -45,20 +17,6 @@ export default function Catalog() {
           <p className="text-xl text-slate-600 max-w-3xl mx-auto">
             Choose from our extensive collection of high-quality metal and wood caskets, all at 50-70% off funeral home prices
           </p>
-        </div>
-
-        {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {categories.map((category) => (
-            <Button
-              key={category.id}
-              variant={selectedCategory === category.id ? "default" : "outline"}
-              onClick={() => handleCategoryChange(category.id)}
-              className="px-6 py-3"
-            >
-              {category.name}
-            </Button>
-          ))}
         </div>
 
         {/* Products Grid */}
@@ -76,9 +34,9 @@ export default function Catalog() {
               </Card>
             ))}
           </div>
-        ) : filteredProducts && filteredProducts.length > 0 ? (
+        ) : products && products.length > 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProducts.map((product) => (
+            {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
