@@ -12,6 +12,7 @@ import Feedback from "@/pages/feedback";
 import FtcRights from "@/pages/ftc-rights";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsOfService from "@/pages/terms-of-service";
+import OurStory from "@/pages/our-story";
 import NotFound from "@/pages/not-found";
 import Chatbot from "@/components/chatbot";
 
@@ -27,6 +28,7 @@ function Router() {
       <Route path="/ftc-rights" component={FtcRights} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/terms-of-service" component={TermsOfService} />
+      <Route path="/our-story" component={OurStory} />
       <Route component={NotFound} />
     </Switch>
   );
