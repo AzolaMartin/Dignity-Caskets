@@ -1,5 +1,5 @@
-import { Heart } from "lucide-react";
 import { Link } from "wouter";
+import logoImage from "@assets/IMG_8442_1767723644311.png";
 
 export default function Footer() {
   return (
@@ -8,8 +8,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center mb-4">
-              <Heart className="h-6 w-6 text-slate-400 mr-2" />
-              <h4 className="text-2xl font-bold">Dignity Caskets</h4>
+              <img src={logoImage} alt="Dignity Caskets" className="h-10" />
             </div>
             <p className="text-slate-300">
               Providing dignified, affordable memorial products to families during their time of need.
