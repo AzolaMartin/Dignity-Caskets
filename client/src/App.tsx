@@ -11,6 +11,7 @@ import Cart from "@/pages/cart";
 import Feedback from "@/pages/feedback";
 import FtcRights from "@/pages/ftc-rights";
 import NotFound from "@/pages/not-found";
+import Chatbot from "@/components/chatbot";
 
 function Router() {
   return (
@@ -33,6 +34,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
+        <Chatbot />
       </TooltipProvider>
     </QueryClientProvider>
   );
