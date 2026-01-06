@@ -9,7 +9,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center mb-4">
               <Heart className="h-6 w-6 text-slate-400 mr-2" />
-              <h4 className="text-2xl font-bold">Discount Caskets</h4>
+              <h4 className="text-2xl font-bold">Dignity Caskets</h4>
             </div>
             <p className="text-slate-300">
               Providing dignified, affordable memorial products to families during their time of need.
@@ -46,7 +46,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-slate-700 mt-8 pt-8 text-center text-slate-400">
-          <p>&copy; 2024 Discount Caskets. All rights reserved. Serving families with dignity and respect.</p>
+          <p>&copy; 2024 Dignity Caskets. All rights reserved. Serving families with dignity and respect.</p>
         </div>
       </div>
     </footer>

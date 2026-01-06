@@ -41,7 +41,7 @@ export default function Header() {
           <Link href="/" className="flex items-center">
             <Heart className="h-6 w-6 text-slate-500 mr-2" />
             <h1 className="text-2xl font-bold text-primary">
-              Discount Caskets
+              Dignity Caskets
             </h1>
           </Link>
 

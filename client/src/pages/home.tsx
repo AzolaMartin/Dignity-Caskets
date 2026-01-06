@@ -39,7 +39,7 @@ const colorGuide = [
 
 const testimonials = [
   {
-    text: "During our most difficult time, Discount Caskets provided exactly what we needed at a price we could afford. The quality was exceptional and delivery was prompt.",
+    text: "During our most difficult time, Dignity Caskets provided exactly what we needed at a price we could afford. The quality was exceptional and delivery was prompt.",
     author: "Sarah M., Phoenix AZ",
     rating: 5,
   },
@@ -104,7 +104,7 @@ export default function Home() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h3 className="text-3xl font-bold text-slate-800 mb-4">Why Choose Discount Caskets?</h3>
+            <h3 className="text-3xl font-bold text-slate-800 mb-4">Why Choose Dignity Caskets?</h3>
             <p className="text-xl text-slate-600 max-w-3xl mx-auto">
               We offer high quality caskets at affordable prices with fast delivery and compassionate service.
             </p>

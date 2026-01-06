@@ -7,7 +7,7 @@ import { Star, ArrowLeft } from "lucide-react";
 
 const allTestimonials = [
   {
-    text: "During our most difficult time, Discount Caskets provided exactly what we needed at a price we could afford. The quality was exceptional and delivery was prompt.",
+    text: "During our most difficult time, Dignity Caskets provided exactly what we needed at a price we could afford. The quality was exceptional and delivery was prompt.",
     author: "Sarah M., Phoenix AZ",
     rating: 5,
   },
@@ -22,12 +22,12 @@ const allTestimonials = [
     rating: 5,
   },
   {
-    text: "I was skeptical about ordering a casket online, but Discount Caskets exceeded all my expectations. The casket was stunning and arrived in perfect condition. They truly care about families.",
+    text: "I was skeptical about ordering a casket online, but Dignity Caskets exceeded all my expectations. The casket was stunning and arrived in perfect condition. They truly care about families.",
     author: "James T., Chicago IL",
     rating: 5,
   },
   {
-    text: "The funeral home tried to pressure us into an expensive casket, but thanks to Discount Caskets we found a beautiful option at a fraction of the price. Forever grateful.",
+    text: "The funeral home tried to pressure us into an expensive casket, but thanks to Dignity Caskets we found a beautiful option at a fraction of the price. Forever grateful.",
     author: "Linda W., Seattle WA",
     rating: 5,
   },
@@ -61,7 +61,7 @@ export default function Feedback() {
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-slate-800 mb-4">Customer Feedback</h1>
           <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-            Read what families across the country have to say about their experience with Discount Caskets
+            Read what families across the country have to say about their experience with Dignity Caskets
           </p>
         </div>
 
