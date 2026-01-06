@@ -152,7 +152,7 @@ export default function ProductDetails() {
                 </Badge>
               </div>
               <div className="text-lg font-semibold text-green-700">
-                You save: ${totalSavings.toLocaleString()}
+                You save: $3,150
               </div>
             </div>
 
