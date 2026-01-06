@@ -11,6 +11,7 @@ import Cart from "@/pages/cart";
 import Feedback from "@/pages/feedback";
 import FtcRights from "@/pages/ftc-rights";
 import PrivacyPolicy from "@/pages/privacy-policy";
+import TermsOfService from "@/pages/terms-of-service";
 import NotFound from "@/pages/not-found";
 import Chatbot from "@/components/chatbot";
 
@@ -25,6 +26,7 @@ function Router() {
       <Route path="/feedback" component={Feedback} />
       <Route path="/ftc-rights" component={FtcRights} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
+      <Route path="/terms-of-service" component={TermsOfService} />
       <Route component={NotFound} />
     </Switch>
   );
