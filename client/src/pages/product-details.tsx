@@ -118,6 +118,16 @@ export default function ProductDetails() {
               alt={product.name}
               className="w-full rounded-xl shadow-lg"
             />
+            
+            {/* Did You Know Section */}
+            <Card className="mt-8 border-l-4 border-l-primary">
+              <CardContent className="p-6">
+                <h4 className="text-xl font-semibold text-slate-800 mb-2">Did You Know?</h4>
+                <p className="text-slate-600">
+                  The casket is typically the most expensive item besides the plot. The most commonly selected caskets sell for between $5,000 and $9,000. We provide the same caskets for 50-70% less.
+                </p>
+              </CardContent>
+            </Card>
           </div>
 
           {/* Product Details */}
