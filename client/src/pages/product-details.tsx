@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useParams, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -6,7 +7,7 @@ import { Separator } from "@/components/ui/separator";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { useProduct } from "@/hooks/use-products";
-import { ArrowLeft, Heart, Truck, Shield, Star, CreditCard } from "lucide-react";
+import { ArrowLeft, Heart, Truck, Shield, Star, CreditCard, Plus, Minus } from "lucide-react";
 
 const colorMeanings: Record<string, { name: string; description: string }> = {
   silver: {
@@ -45,6 +46,7 @@ export default function ProductDetails() {
   const params = useParams();
   const productId = parseInt(params.id as string);
   const { data: product, isLoading, error } = useProduct(productId);
+  const [quantity, setQuantity] = useState(1);
 
   if (isLoading) {
     return (
@@ -171,6 +173,31 @@ export default function ProductDetails() {
               </Card>
             )}
 
+            {/* Quantity Selector */}
+            <div className="mb-6">
+              <h3 className="text-lg font-semibold text-slate-800 mb-3">Quantity</h3>
+              <div className="flex items-center gap-4">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                  disabled={quantity <= 1}
+                  data-testid="button-decrease-quantity"
+                >
+                  <Minus className="h-4 w-4" />
+                </Button>
+                <span className="text-2xl font-semibold text-slate-800 w-12 text-center">{quantity}</span>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={() => setQuantity(quantity + 1)}
+                  data-testid="button-increase-quantity"
+                >
+                  <Plus className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+
             {/* Action Buttons */}
             <div className="space-y-4 mb-8">
               <Button 
@@ -179,9 +206,9 @@ export default function ProductDetails() {
                 className="w-full bg-amber-700 hover:bg-amber-800"
                 data-testid="button-buy-now"
               >
-                <Link href={`/checkout?productId=${product.id}`}>
+                <Link href={`/checkout?productId=${product.id}&quantity=${quantity}`}>
                   <CreditCard className="h-4 w-4 mr-2" />
-                  Buy Now - ${price.toLocaleString()}
+                  Buy Now - ${(price * quantity).toLocaleString()}
                 </Link>
               </Button>
             </div>
