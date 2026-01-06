@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Heart, ShoppingCart, Menu } from "lucide-react";
+import { ShoppingCart, Menu } from "lucide-react";
+import logoImage from "@assets/IMG_8442_1767723644311.png";
 
 export default function Header() {
   const [location] = useLocation();
@@ -39,10 +40,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <Link href="/" className="flex items-center">
-            <Heart className="h-6 w-6 text-slate-500 mr-2" />
-            <h1 className="text-2xl font-bold text-primary">
-              Dignity Caskets
-            </h1>
+            <img src={logoImage} alt="Dignity Caskets" className="h-12" />
           </Link>
 
           <nav className="hidden md:flex space-x-8">
