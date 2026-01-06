@@ -324,6 +324,14 @@ export default function Home() {
               </Card>
             ))}
           </div>
+
+          <div className="text-center mt-10">
+            <Button asChild variant="outline" size="lg" data-testid="button-more-feedback">
+              <Link href="/feedback" onClick={() => window.scrollTo(0, 0)}>
+                More Feedback
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
 
