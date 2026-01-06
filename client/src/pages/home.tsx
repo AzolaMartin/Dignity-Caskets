@@ -186,8 +186,8 @@ export default function Home() {
             
             <div className="space-y-6">
               <img 
-                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
-                alt="Financial charts showing cost comparison" 
+                src="/attached_assets/ChatGPT_Image_Jan_6,_2026,_02_07_20_PM_1767726548435.png" 
+                alt="Average Funeral and Casket Costs infographic" 
                 className="rounded-xl shadow-lg w-full h-auto" 
               />
               
