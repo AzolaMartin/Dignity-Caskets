@@ -19,7 +19,7 @@ export default function Footer() {
             <h5 className="font-semibold mb-4">Products</h5>
             <ul className="space-y-2 text-slate-300">
               <li><Link href="/catalog" onClick={() => window.scrollTo(0, 0)} className="hover:text-white transition-colors">Casket Catalog</Link></li>
-              <li><a href="#" className="hover:text-white transition-colors">Customization Options</a></li>
+              <li><Link href="/customization" onClick={() => window.scrollTo(0, 0)} className="hover:text-white transition-colors">Customization Options</Link></li>
             </ul>
           </div>
 
