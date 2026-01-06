@@ -82,10 +82,6 @@ export default function Home() {
                       Browse Catalog
                     </Link>
                   </Button>
-                  <Button variant="outline" size="lg">
-                    <GraduationCap className="h-4 w-4 mr-2" />
-                    Learn More
-                  </Button>
                 </div>
               </div>
               <div className="lg:pl-8">
