@@ -211,7 +211,7 @@ export default function Home() {
                     </div>
                     <div className="border-t pt-2 flex justify-between items-center">
                       <span className="font-semibold text-slate-800">Your Savings</span>
-                      <span className="text-xl font-bold text-green-600">$2,800</span>
+                      <span className="text-xl font-bold text-green-600">$3,800</span>
                     </div>
                   </div>
                 </CardContent>
