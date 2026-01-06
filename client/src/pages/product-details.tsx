@@ -157,10 +157,6 @@ export default function ProductDetails() {
                     <span className="text-slate-600">Category:</span>
                     <span className="ml-2 font-medium capitalize">{product.category}</span>
                   </div>
-                  <div className="col-span-2">
-                    <span className="text-slate-600">Available Colors:</span>
-                    <span className="ml-2 font-medium">{product.colors.join(", ")}</span>
-                  </div>
                 </div>
               </CardContent>
             </Card>
