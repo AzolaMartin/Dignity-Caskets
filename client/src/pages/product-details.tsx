@@ -209,7 +209,7 @@ export default function ProductDetails() {
                   <Shield className="h-6 w-6 text-green-600" />
                 </div>
                 <span className="text-sm font-medium text-slate-800">Quality</span>
-                <span className="text-xs text-slate-600">Guaranteed</span>
+                <span className="text-xs text-slate-600">FTC Compliant</span>
               </div>
               
               <div className="flex flex-col items-center">
