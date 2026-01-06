@@ -178,6 +178,9 @@ export default function Home() {
                 <p>
                   Since 2020, the funeral industry has exceeded <strong className="text-slate-800">$70 billion</strong> in annual revenue. For a traditional burial, the average cost ranges from $7,500 to $15,000.
                 </p>
+                <p>
+                  Our mission is to provide affordable, dignified, and high-quality casket options to families during their time of need. We believe that honoring a loved one should not come with financial hardship.
+                </p>
               </div>
             </div>
             
