@@ -29,6 +29,8 @@ export default function Header() {
       } else {
         window.location.href = href;
       }
+    } else {
+      window.scrollTo(0, 0);
     }
   };
 
