@@ -152,7 +152,7 @@ export default function Home() {
                 <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Shield className="h-8 w-8 text-amber-600" />
                 </div>
-                <h4 className="text-xl font-semibold text-slate-800 mb-3"><Link href="/ftc-rights" onClick={() => window.scrollTo(0, 0)} className="text-primary hover:underline">FTC</Link> Compliant</h4>
+                <h4 className="text-xl font-semibold text-slate-800 mb-3">FTC Compliant</h4>
                 <p className="text-slate-600">
                   All caskets are <Link href="/ftc-rights" onClick={() => window.scrollTo(0, 0)} className="text-primary hover:underline">FTC</Link> compliant, ensuring your rights and protections are fully upheld.
                 </p>
