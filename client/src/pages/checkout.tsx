@@ -256,7 +256,7 @@ const CheckoutForm = ({ productName, amount }: CheckoutFormProps) => {
               placeholder="Name of funeral home for delivery"
               data-testid="input-funeralhome"
             />
-            <p className="text-xs text-slate-500 mt-1">If delivering to a funeral home, please provide their name</p>
+            <p className="text-xs text-slate-500 mt-1 font-semibold">If delivering to a funeral home, please provide their name</p>
           </div>
         </div>
       </div>
