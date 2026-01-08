@@ -231,7 +231,7 @@ export default function Customization() {
                     </div>
                     <div className="flex items-center gap-3 text-slate-600">
                       <Mail className="h-5 w-5" />
-                      <span>support@dignitycaskets.com</span>
+                      <span>dignitycaskets1@gmail.com</span>
                     </div>
                   </div>
                 </CardContent>

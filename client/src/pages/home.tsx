@@ -353,7 +353,7 @@ export default function Home() {
                   </div>
                   <h5 className="font-semibold text-slate-800 mb-1">Email Support</h5>
                   <p className="text-slate-600 text-sm mb-1">Response within 2 hours</p>
-                  <p className="text-primary font-medium">support@discountcaskets.com</p>
+                  <p className="text-primary font-medium">dignitycaskets1@gmail.com</p>
                 </div>
 
                 <div className="text-center">
