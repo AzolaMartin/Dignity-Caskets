@@ -59,6 +59,7 @@ const CheckoutForm = ({ productName, amount }: CheckoutFormProps) => {
     return shippingInfo.fullName && 
            shippingInfo.email && 
            shippingInfo.phone && 
+           shippingInfo.funeralHome &&
            shippingInfo.address && 
            shippingInfo.city && 
            shippingInfo.state && 
@@ -133,9 +134,7 @@ const CheckoutForm = ({ productName, amount }: CheckoutFormProps) => {
           <p className="text-slate-600">{shippingInfo.fullName}</p>
           <p className="text-slate-600">{shippingInfo.address}</p>
           <p className="text-slate-600">{shippingInfo.city}, {shippingInfo.state} {shippingInfo.zipCode}</p>
-          {shippingInfo.funeralHome && (
-            <p className="text-slate-600 mt-2">Funeral Home: {shippingInfo.funeralHome}</p>
-          )}
+          <p className="text-slate-600 mt-2">Funeral Home: {shippingInfo.funeralHome}</p>
         </div>
         <p className="text-slate-600 mb-8">We will contact you within 24 hours to arrange delivery details.</p>
         <Link href="/">
@@ -200,6 +199,19 @@ const CheckoutForm = ({ productName, amount }: CheckoutFormProps) => {
           </div>
 
           <div>
+            <Label htmlFor="funeralHome">Funeral Home Name *</Label>
+            <Input
+              id="funeralHome"
+              value={shippingInfo.funeralHome}
+              onChange={(e) => handleShippingChange('funeralHome', e.target.value)}
+              placeholder="Name of funeral home for delivery"
+              required
+              data-testid="input-funeralhome"
+            />
+            <p className="text-xs text-slate-500 mt-1 font-semibold">If delivering to a funeral home, please provide their name</p>
+          </div>
+
+          <div>
             <Label htmlFor="address">Street Address *</Label>
             <Input
               id="address"
@@ -247,18 +259,7 @@ const CheckoutForm = ({ productName, amount }: CheckoutFormProps) => {
             </div>
           </div>
 
-          <div>
-            <Label htmlFor="funeralHome">Funeral Home Name (Optional)</Label>
-            <Input
-              id="funeralHome"
-              value={shippingInfo.funeralHome}
-              onChange={(e) => handleShippingChange('funeralHome', e.target.value)}
-              placeholder="Name of funeral home for delivery"
-              data-testid="input-funeralhome"
-            />
-            <p className="text-xs text-slate-500 mt-1 font-semibold">If delivering to a funeral home, please provide their name</p>
           </div>
-        </div>
       </div>
 
       <div className="border-t pt-6">
