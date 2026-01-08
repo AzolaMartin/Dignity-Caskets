@@ -15,7 +15,7 @@ export default function Catalog() {
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-slate-800 mb-4">Our Casket Collection</h1>
           <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-            Choose from our extensive collection of high-quality metal and wood caskets, all at 50-70% off funeral home prices
+            Choose from our extensive collection of high-quality metal caskets, all at 50-70% off funeral home prices
           </p>
         </div>
 
