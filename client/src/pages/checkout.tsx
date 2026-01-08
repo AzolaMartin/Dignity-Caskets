@@ -161,7 +161,7 @@ const CheckoutForm = ({ productName, amount }: CheckoutFormProps) => {
         
         <div className="space-y-4">
           <div>
-            <Label htmlFor="fullName">Full Name *</Label>
+            <Label htmlFor="fullName">Name of Contact Person *</Label>
             <Input
               id="fullName"
               value={shippingInfo.fullName}
