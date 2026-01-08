@@ -6,7 +6,9 @@ import { useToast } from "@/hooks/use-toast";
 import { useLocation, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { ArrowLeft, CheckCircle, Loader2 } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { ArrowLeft, CheckCircle, Loader2, Truck } from "lucide-react";
 
 if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
   console.error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
@@ -14,6 +16,17 @@ if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
 const stripePromise = import.meta.env.VITE_STRIPE_PUBLIC_KEY 
   ? loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY)
   : null;
+
+interface ShippingInfo {
+  fullName: string;
+  email: string;
+  phone: string;
+  address: string;
+  city: string;
+  state: string;
+  zipCode: string;
+  funeralHome: string;
+}
 
 interface CheckoutFormProps {
   productName: string;
@@ -27,11 +40,44 @@ const CheckoutForm = ({ productName, amount }: CheckoutFormProps) => {
   const [, setLocation] = useLocation();
   const [isProcessing, setIsProcessing] = useState(false);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
+  const [shippingInfo, setShippingInfo] = useState<ShippingInfo>({
+    fullName: '',
+    email: '',
+    phone: '',
+    address: '',
+    city: '',
+    state: '',
+    zipCode: '',
+    funeralHome: '',
+  });
+
+  const handleShippingChange = (field: keyof ShippingInfo, value: string) => {
+    setShippingInfo(prev => ({ ...prev, [field]: value }));
+  };
+
+  const isShippingComplete = () => {
+    return shippingInfo.fullName && 
+           shippingInfo.email && 
+           shippingInfo.phone && 
+           shippingInfo.address && 
+           shippingInfo.city && 
+           shippingInfo.state && 
+           shippingInfo.zipCode;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!stripe || !elements) {
+      return;
+    }
+
+    if (!isShippingComplete()) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all required shipping fields.",
+        variant: "destructive",
+      });
       return;
     }
 
@@ -41,6 +87,20 @@ const CheckoutForm = ({ productName, amount }: CheckoutFormProps) => {
       elements,
       confirmParams: {
         return_url: window.location.origin + "/checkout?success=true",
+        payment_method_data: {
+          billing_details: {
+            name: shippingInfo.fullName,
+            email: shippingInfo.email,
+            phone: shippingInfo.phone,
+            address: {
+              line1: shippingInfo.address,
+              city: shippingInfo.city,
+              state: shippingInfo.state,
+              postal_code: shippingInfo.zipCode,
+              country: 'US',
+            },
+          },
+        },
       },
       redirect: "if_required",
     });
@@ -68,6 +128,15 @@ const CheckoutForm = ({ productName, amount }: CheckoutFormProps) => {
         <h2 className="text-3xl font-bold text-slate-800 mb-4">Payment Successful!</h2>
         <p className="text-slate-600 mb-2">Thank you for your purchase of</p>
         <p className="text-xl font-semibold text-slate-800 mb-6">{productName}</p>
+        <div className="bg-slate-50 p-4 rounded-lg mb-6 text-left max-w-sm mx-auto">
+          <p className="text-sm font-semibold text-slate-700 mb-2">Shipping to:</p>
+          <p className="text-slate-600">{shippingInfo.fullName}</p>
+          <p className="text-slate-600">{shippingInfo.address}</p>
+          <p className="text-slate-600">{shippingInfo.city}, {shippingInfo.state} {shippingInfo.zipCode}</p>
+          {shippingInfo.funeralHome && (
+            <p className="text-slate-600 mt-2">Funeral Home: {shippingInfo.funeralHome}</p>
+          )}
+        </div>
         <p className="text-slate-600 mb-8">We will contact you within 24 hours to arrange delivery details.</p>
         <Link href="/">
           <Button data-testid="button-return-home">Return to Home</Button>
@@ -83,13 +152,124 @@ const CheckoutForm = ({ productName, amount }: CheckoutFormProps) => {
         <p className="text-lg font-semibold text-slate-800">{productName}</p>
         <p className="text-2xl font-bold text-amber-700">${amount.toLocaleString()}</p>
       </div>
-      
-      <PaymentElement />
+
+      <div className="border-t pt-6">
+        <div className="flex items-center gap-2 mb-4">
+          <Truck className="h-5 w-5 text-amber-700" />
+          <h3 className="text-lg font-semibold text-slate-800">Shipping Information</h3>
+        </div>
+        
+        <div className="space-y-4">
+          <div>
+            <Label htmlFor="fullName">Full Name *</Label>
+            <Input
+              id="fullName"
+              value={shippingInfo.fullName}
+              onChange={(e) => handleShippingChange('fullName', e.target.value)}
+              placeholder="John Smith"
+              required
+              data-testid="input-fullname"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <Label htmlFor="email">Email *</Label>
+              <Input
+                id="email"
+                type="email"
+                value={shippingInfo.email}
+                onChange={(e) => handleShippingChange('email', e.target.value)}
+                placeholder="john@example.com"
+                required
+                data-testid="input-email"
+              />
+            </div>
+            <div>
+              <Label htmlFor="phone">Phone *</Label>
+              <Input
+                id="phone"
+                type="tel"
+                value={shippingInfo.phone}
+                onChange={(e) => handleShippingChange('phone', e.target.value)}
+                placeholder="(555) 123-4567"
+                required
+                data-testid="input-phone"
+              />
+            </div>
+          </div>
+
+          <div>
+            <Label htmlFor="address">Street Address *</Label>
+            <Input
+              id="address"
+              value={shippingInfo.address}
+              onChange={(e) => handleShippingChange('address', e.target.value)}
+              placeholder="123 Main Street"
+              required
+              data-testid="input-address"
+            />
+          </div>
+
+          <div className="grid grid-cols-3 gap-4">
+            <div>
+              <Label htmlFor="city">City *</Label>
+              <Input
+                id="city"
+                value={shippingInfo.city}
+                onChange={(e) => handleShippingChange('city', e.target.value)}
+                placeholder="New York"
+                required
+                data-testid="input-city"
+              />
+            </div>
+            <div>
+              <Label htmlFor="state">State *</Label>
+              <Input
+                id="state"
+                value={shippingInfo.state}
+                onChange={(e) => handleShippingChange('state', e.target.value)}
+                placeholder="NY"
+                required
+                data-testid="input-state"
+              />
+            </div>
+            <div>
+              <Label htmlFor="zipCode">ZIP Code *</Label>
+              <Input
+                id="zipCode"
+                value={shippingInfo.zipCode}
+                onChange={(e) => handleShippingChange('zipCode', e.target.value)}
+                placeholder="10001"
+                required
+                data-testid="input-zipcode"
+              />
+            </div>
+          </div>
+
+          <div>
+            <Label htmlFor="funeralHome">Funeral Home Name (Optional)</Label>
+            <Input
+              id="funeralHome"
+              value={shippingInfo.funeralHome}
+              onChange={(e) => handleShippingChange('funeralHome', e.target.value)}
+              placeholder="Name of funeral home for delivery"
+              data-testid="input-funeralhome"
+            />
+            <p className="text-xs text-slate-500 mt-1">If delivering to a funeral home, please provide their name</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t pt-6">
+        <h3 className="text-lg font-semibold text-slate-800 mb-4">Payment Details</h3>
+        <PaymentElement />
+      </div>
       
       <Button 
         type="submit" 
         className="w-full bg-amber-700 hover:bg-amber-800 text-white py-6 text-lg"
-        disabled={!stripe || isProcessing}
+        disabled={!stripe || isProcessing || !isShippingComplete()}
         data-testid="button-pay"
       >
         {isProcessing ? (
@@ -214,7 +394,7 @@ export default function Checkout() {
           <CardHeader>
             <CardTitle className="text-2xl">Complete Your Purchase</CardTitle>
             <CardDescription>
-              Enter your payment details to complete your order
+              Enter your shipping and payment details to complete your order
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -225,7 +405,7 @@ export default function Checkout() {
         </Card>
         
         <div className="mt-6 text-center text-sm text-slate-500">
-          <p>Need help? Call us at (555) 123-4567</p>
+          <p>Need help? Email us at dignitycaskets1@gmail.com</p>
         </div>
       </div>
     </div>
