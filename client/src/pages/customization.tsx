@@ -227,7 +227,7 @@ export default function Customization() {
                   <div className="space-y-3">
                     <div className="flex items-center gap-3 text-slate-600">
                       <Phone className="h-5 w-5" />
-                      <span>1-800-CASKETS</span>
+                      <span>(323) 250-3909</span>
                     </div>
                     <div className="flex items-center gap-3 text-slate-600">
                       <Mail className="h-5 w-5" />

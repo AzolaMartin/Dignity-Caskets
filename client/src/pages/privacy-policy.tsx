@@ -113,8 +113,8 @@ export default function PrivacyPolicy() {
             </p>
             <div className="text-slate-600 mt-4">
               <p className="font-semibold">Dignity Caskets</p>
-              <p>Email: support@dignitycaskets.com</p>
-              <p>Phone: 1-800-CASKETS</p>
+              <p>Email: dignitycaskets1@gmail.com</p>
+              <p>Phone: (323) 250-3909</p>
             </div>
           </div>
         </div>

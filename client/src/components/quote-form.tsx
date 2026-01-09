@@ -251,7 +251,7 @@ export default function QuoteForm() {
               <div>
                 <h5 className="font-semibold text-slate-800 mb-1">Phone Support</h5>
                 <p className="text-slate-600">Available 24/7 for urgent needs</p>
-                <p className="text-primary font-medium">1-800-CASKETS</p>
+                <p className="text-primary font-medium">(323) 250-3909</p>
               </div>
             </div>
 

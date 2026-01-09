@@ -53,7 +53,7 @@ export default function Chatbot() {
     } catch (error) {
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", content: "I'm sorry, I'm having trouble responding right now. Please try again or call us at 1-800-CASKETS." },
+        { role: "assistant", content: "I'm sorry, I'm having trouble responding right now. Please try again or call us at (323) 250-3909." },
       ]);
     } finally {
       setIsLoading(false);
