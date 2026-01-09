@@ -344,7 +344,7 @@ export default function Home() {
                   </div>
                   <h5 className="font-semibold text-slate-800 mb-1">Phone Support</h5>
                   <p className="text-slate-600 text-sm mb-1">Available 24/7</p>
-                  <p className="text-primary font-medium">(323) 250-3909</p>
+                  <a href="tel:+13232503909" className="text-primary font-medium hover:underline">(323) 250-3909</a>
                 </div>
 
                 <div className="text-center">

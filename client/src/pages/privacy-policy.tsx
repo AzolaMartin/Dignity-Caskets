@@ -114,7 +114,7 @@ export default function PrivacyPolicy() {
             <div className="text-slate-600 mt-4">
               <p className="font-semibold">Dignity Caskets</p>
               <p>Email: dignitycaskets1@gmail.com</p>
-              <p>Phone: (323) 250-3909</p>
+              <p>Phone: <a href="tel:+13232503909" className="hover:underline">(323) 250-3909</a></p>
             </div>
           </div>
         </div>
