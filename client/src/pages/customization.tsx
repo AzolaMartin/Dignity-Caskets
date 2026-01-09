@@ -231,7 +231,7 @@ export default function Customization() {
                     </div>
                     <div className="flex items-center gap-3 text-slate-600">
                       <Mail className="h-5 w-5" />
-                      <span>dignitycaskets1@gmail.com</span>
+                      <a href="mailto:dignitycaskets1@gmail.com" className="hover:underline">dignitycaskets1@gmail.com</a>
                     </div>
                   </div>
                 </CardContent>

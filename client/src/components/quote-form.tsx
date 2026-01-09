@@ -262,7 +262,7 @@ export default function QuoteForm() {
               <div>
                 <h5 className="font-semibold text-slate-800 mb-1">Email Support</h5>
                 <p className="text-slate-600">Response within 2 hours</p>
-                <p className="text-primary font-medium">dignitycaskets1@gmail.com</p>
+                <a href="mailto:dignitycaskets1@gmail.com" className="text-primary font-medium hover:underline">dignitycaskets1@gmail.com</a>
               </div>
             </div>
 

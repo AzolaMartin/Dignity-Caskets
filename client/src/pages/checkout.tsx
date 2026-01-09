@@ -406,7 +406,7 @@ export default function Checkout() {
         </Card>
         
         <div className="mt-6 text-center text-sm text-slate-500">
-          <p>Need help? Email us at dignitycaskets1@gmail.com</p>
+          <p>Need help? Email us at <a href="mailto:dignitycaskets1@gmail.com" className="hover:underline">dignitycaskets1@gmail.com</a></p>
         </div>
       </div>
     </div>
