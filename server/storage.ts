@@ -123,7 +123,7 @@ export class MemStorage implements IStorage {
         id: 7,
         name: "Test Product",
         description: "Test product for testing purposes",
-        price: "0.10",
+        price: "0.50",
         originalPrice: "1.00",
         category: "metal",
         material: "Steel",
