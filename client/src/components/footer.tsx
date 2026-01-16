@@ -38,7 +38,7 @@ export default function Footer() {
               <li><Link href="/our-story" onClick={() => window.scrollTo(0, 0)} className="hover:text-white transition-colors">Our Story</Link></li>
               <li><Link href="/mission-vision" onClick={() => window.scrollTo(0, 0)} className="hover:text-white transition-colors">Mission & Vision</Link></li>
               <li><Link href="/privacy-policy" onClick={() => window.scrollTo(0, 0)} className="hover:text-white transition-colors">Privacy Policy</Link></li>
-              <li><Link href="/terms-of-service" onClick={() => window.scrollTo(0, 0)} className="hover:text-white transition-colors">Terms of Service</Link></li>
+              <li><Link href="/terms-of-service" onClick={() => window.scrollTo(0, 0)} className="hover:text-white transition-colors">Terms & Conditions</Link></li>
             </ul>
           </div>
         </div>
