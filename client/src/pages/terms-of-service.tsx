@@ -1,6 +1,6 @@
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import termsImage from "@assets/ABFF9291-4E3A-4B80-99E5-4A3EAA2EBAE3_1768595860661.png";
+import termsImage from "@assets/0EE55CEC-01A8-4F37-94C6-CCF0DC7DD88E_1768842511119.png";
 
 export default function TermsOfService() {
   return (
