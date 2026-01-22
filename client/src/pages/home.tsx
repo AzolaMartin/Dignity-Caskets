@@ -53,16 +53,6 @@ const testimonials = [
     author: "Maria L., Austin TX",
     rating: 5,
   },
-  {
-    text: "I was hesitant about ordering a casket online, but Dignity Caskets made the entire process seamless. The casket was stunning and arrived two days before the service. Our family is so grateful.",
-    author: "James T., Detroit MI",
-    rating: 5,
-  },
-  {
-    text: "Exceptional quality at an unbeatable price. The funeral home staff even commented on how beautiful the casket was. Thank you for helping us honor our grandmother with dignity.",
-    author: "Angela R., Brooklyn NY",
-    rating: 5,
-  },
 ];
 
 export default function Home() {
