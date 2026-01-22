@@ -420,7 +420,7 @@ export default function Home() {
                 </div>
                 
                 <p className="text-sm text-slate-500 text-center mb-4">
-                  Standard caskets accommodate up to 6'4" and 300 lbs. For larger sizes, please call us for custom options.
+                  Standard caskets accommodate up to 6'4" and 250 lbs. For larger sizes, please call us for custom options.
                 </p>
                 
                 <Link href="/customization" onClick={() => window.scrollTo(0, 0)}>
