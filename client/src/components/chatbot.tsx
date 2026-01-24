@@ -3,17 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { MessageCircle, X, Send, Loader2, Download } from "lucide-react";
+import { MessageCircle, X, Send, Loader2 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
-
-const casketPhotos = [
-  { name: "Silver", url: "/attached_assets/Knight_Silver__37459_1765086063517.jpg" },
-  { name: "Black", url: "/attached_assets/IMG_4098_1751668021900.jpeg" },
-  { name: "Blue", url: "/attached_assets/IMG_5713_1751668162062.jpeg" },
-  { name: "Copper", url: "/attached_assets/IMG_3385_1751668123696.jpeg" },
-  { name: "White", url: "/attached_assets/Spartan_White__15939_1765086467013.jpg" },
-  { name: "White-Rose", url: "/attached_assets/AtlasWhite_PinkwithRoseGoldMain_1_1765086338590.webp" },
-];
 
 interface Message {
   role: "user" | "assistant";
@@ -22,7 +13,6 @@ interface Message {
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
-  const [showDownloads, setShowDownloads] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
@@ -32,15 +22,6 @@ export default function Chatbot() {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
-
-  const downloadImage = (url: string, name: string) => {
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${name}-casket.${url.split('.').pop()}`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -142,36 +123,7 @@ export default function Chatbot() {
               </div>
             </ScrollArea>
 
-            {showDownloads && (
-              <div className="border-t p-3 bg-slate-50 max-h-40 overflow-y-auto">
-                <p className="text-xs font-medium text-slate-600 mb-2">Download Casket Photos:</p>
-                <div className="grid grid-cols-2 gap-2">
-                  {casketPhotos.map((photo) => (
-                    <Button
-                      key={photo.name}
-                      variant="outline"
-                      size="sm"
-                      className="text-xs h-8"
-                      onClick={() => downloadImage(photo.url, photo.name)}
-                    >
-                      <Download className="h-3 w-3 mr-1" />
-                      {photo.name}
-                    </Button>
-                  ))}
-                </div>
-              </div>
-            )}
-
             <div className="p-4 border-t">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="w-full mb-2 text-xs text-slate-600"
-                onClick={() => setShowDownloads(!showDownloads)}
-              >
-                <Download className="h-3 w-3 mr-1" />
-                {showDownloads ? "Hide" : "Download"} Casket Photos
-              </Button>
               <div className="flex gap-2">
                 <Input
                   value={input}
