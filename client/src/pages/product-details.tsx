@@ -9,6 +9,13 @@ import Footer from "@/components/footer";
 import { useProduct } from "@/hooks/use-products";
 import { ArrowLeft, Heart, Truck, Shield, Star, CreditCard, Plus, Minus } from "lucide-react";
 
+const silverCasketImages = [
+  "/attached_assets/Knight_Silver__37459_1765086063517.jpg",
+  "/attached_assets/Gemini_Generated_Image_vxie6bvxie6bvxie_1769287470746.jpeg",
+  "/attached_assets/Gemini_Generated_Image_vxie6bvxie6bvxie_1769287470751.jpeg",
+  "/attached_assets/Gemini_Generated_Image_vxie6bvxie6bvxie_1769287470752.jpeg",
+];
+
 const colorMeanings: Record<string, { name: string; description: string }> = {
   silver: {
     name: "Silver/Gray",
@@ -47,6 +54,11 @@ export default function ProductDetails() {
   const productId = parseInt(params.id as string);
   const { data: product, isLoading, error } = useProduct(productId);
   const [quantity, setQuantity] = useState(1);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+
+  const isSilverCasket = product?.name?.toLowerCase().includes("silver");
+  const displayImages = isSilverCasket ? silverCasketImages : (product ? [product.imageUrl] : []);
+  const currentImage = displayImages[selectedImageIndex] || product?.imageUrl;
 
   if (isLoading) {
     return (
@@ -114,10 +126,33 @@ export default function ProductDetails() {
           {/* Product Image */}
           <div>
             <img 
-              src={product.imageUrl} 
+              src={currentImage} 
               alt={product.name}
               className="w-full rounded-xl shadow-lg"
             />
+            
+            {/* Image Thumbnails for Silver Casket */}
+            {isSilverCasket && displayImages.length > 1 && (
+              <div className="flex gap-3 mt-4">
+                {displayImages.map((img, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setSelectedImageIndex(index)}
+                    className={`w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
+                      selectedImageIndex === index 
+                        ? "border-amber-700 ring-2 ring-amber-700/30" 
+                        : "border-slate-200 hover:border-slate-400"
+                    }`}
+                  >
+                    <img 
+                      src={img} 
+                      alt={`${product.name} view ${index + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
             
             {/* Did You Know Section */}
             <Card className="mt-8 border-l-4 border-l-primary">
