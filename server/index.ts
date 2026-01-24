@@ -10,6 +10,9 @@ app.use(express.urlencoded({ extended: false }));
 // Serve attached assets (uploaded images)
 app.use('/attached_assets', express.static(path.join(process.cwd(), 'attached_assets')));
 
+// Serve public folder for downloadable files
+app.use('/public', express.static(path.join(process.cwd(), 'public')));
+
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;
