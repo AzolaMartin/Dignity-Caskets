@@ -16,6 +16,13 @@ const silverCasketImages = [
   "/attached_assets/Gemini_Generated_Image_vxie6bvxie6bvxie_1769287470752.jpeg",
 ];
 
+const whiteCasketImages = [
+  "/attached_assets/Spartan_White__15939_1765086467013.jpg",
+  "/attached_assets/unknown_1769916376090.jpeg",
+  "/attached_assets/unknown_1769916376108.jpeg",
+  "/attached_assets/unknown_1769916376109.jpeg",
+];
+
 const colorMeanings: Record<string, { name: string; description: string }> = {
   silver: {
     name: "Silver/Gray",
@@ -57,7 +64,13 @@ export default function ProductDetails() {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
   const isSilverCasket = product?.name?.toLowerCase().includes("silver");
-  const displayImages = isSilverCasket ? silverCasketImages : (product ? [product.imageUrl] : []);
+  const isWhiteCasket = product?.name?.toLowerCase().includes("white") && !product?.name?.toLowerCase().includes("rose");
+  const hasGallery = isSilverCasket || isWhiteCasket;
+  const displayImages = isSilverCasket 
+    ? silverCasketImages 
+    : isWhiteCasket 
+      ? whiteCasketImages 
+      : (product ? [product.imageUrl] : []);
   const currentImage = displayImages[selectedImageIndex] || product?.imageUrl;
 
   if (isLoading) {
@@ -131,8 +144,8 @@ export default function ProductDetails() {
               className="w-full rounded-xl shadow-lg"
             />
             
-            {/* Image Thumbnails for Silver Casket */}
-            {isSilverCasket && displayImages.length > 1 && (
+            {/* Image Thumbnails Gallery */}
+            {hasGallery && displayImages.length > 1 && (
               <div className="flex gap-3 mt-4">
                 {displayImages.map((img, index) => (
                   <button
