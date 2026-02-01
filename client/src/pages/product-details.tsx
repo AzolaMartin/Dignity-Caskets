@@ -152,7 +152,7 @@ export default function ProductDetails() {
                     onClick={() => setSelectedImageIndex(index)}
                     className={`w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
                       selectedImageIndex === index 
-                        ? "border-amber-700 ring-2 ring-amber-700/30" 
+                        ? "border-primary ring-2 ring-primary/30" 
                         : "border-slate-200 hover:border-slate-400"
                     }`}
                   >
@@ -191,14 +191,14 @@ export default function ProductDetails() {
             <div className="bg-white p-6 rounded-xl border mb-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <span className="text-3xl font-bold text-green-600">${price.toLocaleString()}</span>
+                  <span className="text-3xl font-bold text-primary">${price.toLocaleString()}</span>
                   <span className="text-xl text-slate-500 line-through ml-3">${originalPrice.toLocaleString()}</span>
                 </div>
-                <Badge className="bg-green-100 text-green-800 text-lg px-3 py-1">
+                <Badge className="bg-primary/10 text-primary text-lg px-3 py-1">
                   {savings}% Off
                 </Badge>
               </div>
-              <div className="text-lg font-semibold text-green-700">
+              <div className="text-lg font-semibold text-primary">
                 You save: $3,150
               </div>
             </div>
@@ -268,7 +268,7 @@ export default function ProductDetails() {
               <Button 
                 asChild 
                 size="lg" 
-                className="w-full bg-amber-700 hover:bg-amber-800"
+                className="w-full"
                 data-testid="button-buy-now"
               >
                 <Link href={`/checkout?productId=${product.id}&quantity=${quantity}`}>
@@ -281,24 +281,24 @@ export default function ProductDetails() {
             {/* Features */}
             <div className="grid grid-cols-3 gap-4 text-center">
               <div className="flex flex-col items-center">
-                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-2">
-                  <Truck className="h-6 w-6 text-blue-600" />
+                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-2">
+                  <Truck className="h-6 w-6 text-primary" />
                 </div>
                 <span className="text-sm font-medium text-slate-800">Shipping</span>
                 <span className="text-xs text-slate-600">Quick Delivery</span>
               </div>
               
               <div className="flex flex-col items-center">
-                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-2">
-                  <Shield className="h-6 w-6 text-green-600" />
+                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-2">
+                  <Shield className="h-6 w-6 text-primary" />
                 </div>
                 <span className="text-sm font-medium text-slate-800">Quality</span>
                 <Link href="/ftc-rights" onClick={() => window.scrollTo(0, 0)} className="text-xs text-primary hover:underline">FTC Compliant</Link>
               </div>
               
               <div className="flex flex-col items-center">
-                <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mb-2">
-                  <Star className="h-6 w-6 text-yellow-600" />
+                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-2">
+                  <Star className="h-6 w-6 text-primary" />
                 </div>
                 <span className="text-sm font-medium text-slate-800">Feedback</span>
                 <span className="text-xs text-slate-600">5-Star Service</span>
@@ -315,23 +315,23 @@ export default function ProductDetails() {
                 <h3 className="text-2xl font-bold text-slate-800 mb-4">Why Choose This Casket?</h3>
                 <ul className="space-y-3 text-slate-600">
                   <li className="flex items-start">
-                    <span className="text-green-600 mr-2">•</span>
+                    <span className="text-primary mr-2">•</span>
                     Premium construction with attention to detail
                   </li>
                   <li className="flex items-start">
-                    <span className="text-green-600 mr-2">•</span>
+                    <span className="text-primary mr-2">•</span>
                     Available in multiple color options
                   </li>
                   <li className="flex items-start">
-                    <span className="text-green-600 mr-2">•</span>
+                    <span className="text-primary mr-2">•</span>
                     Meets all industry standards and regulations
                   </li>
                   <li className="flex items-start">
-                    <span className="text-green-600 mr-2">•</span>
+                    <span className="text-primary mr-2">•</span>
                     Includes all necessary hardware and components
                   </li>
                   <li className="flex items-start">
-                    <span className="text-green-600 mr-2">•</span>
+                    <span className="text-primary mr-2">•</span>
                     Personalization options available
                   </li>
                 </ul>

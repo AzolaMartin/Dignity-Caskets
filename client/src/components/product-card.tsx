@@ -26,10 +26,10 @@ export default function ProductCard({ product }: ProductCardProps) {
         
         <div className="flex justify-between items-center mb-4">
           <div>
-            <span className="text-2xl font-bold text-green-600">${price.toLocaleString()}</span>
+            <span className="text-2xl font-bold text-primary">${price.toLocaleString()}</span>
             <span className="text-slate-500 line-through ml-2">${originalPrice.toLocaleString()}</span>
           </div>
-          <Badge variant="secondary" className="bg-green-100 text-green-800">
+          <Badge variant="secondary" className="bg-primary/10 text-primary">
             {savings}% Off
           </Badge>
         </div>

@@ -28,7 +28,7 @@ const colorGuide = [
   {
     name: "Bronze/Copper",
     description: "Symbolizes timelessness and warmth. These earth tones represent stability and enduring love.",
-    color: "bg-amber-800",
+    color: "bg-amber-700",
   },
   {
     name: "Blue Tones",
@@ -109,8 +109,8 @@ export default function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <Card className="text-center p-6 hover:shadow-md transition-shadow">
               <CardContent className="pt-6">
-                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <DollarSign className="h-8 w-8 text-green-600" />
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <DollarSign className="h-8 w-8 text-primary" />
                 </div>
                 <h4 className="text-xl font-semibold text-slate-800 mb-3">50-70% Savings</h4>
                 <p className="text-slate-600">
@@ -121,8 +121,8 @@ export default function Home() {
             
             <Card className="text-center p-6 hover:shadow-md transition-shadow">
               <CardContent className="pt-6">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Truck className="h-8 w-8 text-blue-600" />
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Truck className="h-8 w-8 text-primary" />
                 </div>
                 <h4 className="text-xl font-semibold text-slate-800 mb-3">Priority Shipping</h4>
                 <p className="text-slate-600">
@@ -133,8 +133,8 @@ export default function Home() {
             
             <Card className="text-center p-6 hover:shadow-md transition-shadow">
               <CardContent className="pt-6">
-                <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Heart className="h-8 w-8 text-purple-600" />
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Heart className="h-8 w-8 text-primary" />
                 </div>
                 <h4 className="text-xl font-semibold text-slate-800 mb-3">Compassionate Service</h4>
                 <p className="text-slate-600">
@@ -145,8 +145,8 @@ export default function Home() {
             
             <Card className="text-center p-6 hover:shadow-md transition-shadow">
               <CardContent className="pt-6">
-                <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Shield className="h-8 w-8 text-amber-600" />
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Shield className="h-8 w-8 text-primary" />
                 </div>
                 <h4 className="text-xl font-semibold text-slate-800 mb-3">FTC Compliant</h4>
                 <p className="text-slate-600">
@@ -193,15 +193,15 @@ export default function Home() {
                   <div className="space-y-3">
                     <div className="flex justify-between items-center">
                       <span className="text-slate-600">Funeral Home Price</span>
-                      <span className="text-lg font-semibold text-red-600">$4,999.99</span>
+                      <span className="text-lg font-semibold text-slate-500 line-through">$4,999.99</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-slate-600">Our Price</span>
-                      <span className="text-lg font-semibold text-green-600">$1,849.99</span>
+                      <span className="text-lg font-semibold text-primary">$1,849.99</span>
                     </div>
                     <div className="border-t pt-2 flex justify-between items-center">
                       <span className="font-semibold text-slate-800">Your Savings</span>
-                      <span className="text-xl font-bold text-green-600">$3,150</span>
+                      <span className="text-xl font-bold text-primary">$3,150</span>
                     </div>
                   </div>
                 </CardContent>
@@ -303,7 +303,7 @@ export default function Home() {
             {testimonials.map((testimonial, index) => (
               <Card key={index} className="bg-slate-50">
                 <CardContent className="p-6">
-                  <div className="flex text-yellow-400 mb-4">
+                  <div className="flex text-primary mb-4">
                     {[...Array(testimonial.rating)].map((_, i) => (
                       <Star key={i} className="h-4 w-4 fill-current" />
                     ))}

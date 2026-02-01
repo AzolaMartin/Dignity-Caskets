@@ -125,7 +125,7 @@ const CheckoutForm = ({ productName, amount }: CheckoutFormProps) => {
   if (paymentSuccess) {
     return (
       <div className="text-center py-12">
-        <CheckCircle className="w-20 h-20 text-green-500 mx-auto mb-6" />
+        <CheckCircle className="w-20 h-20 text-primary mx-auto mb-6" />
         <h2 className="text-3xl font-bold text-slate-800 mb-4">Payment Successful!</h2>
         <p className="text-slate-600 mb-2">Thank you for your purchase of</p>
         <p className="text-xl font-semibold text-slate-800 mb-6">{productName}</p>
@@ -149,12 +149,12 @@ const CheckoutForm = ({ productName, amount }: CheckoutFormProps) => {
       <div className="bg-slate-50 p-4 rounded-lg mb-6">
         <p className="text-sm text-slate-600">You are purchasing:</p>
         <p className="text-lg font-semibold text-slate-800">{productName}</p>
-        <p className="text-2xl font-bold text-amber-700">${amount.toLocaleString()}</p>
+        <p className="text-2xl font-bold text-primary">${amount.toLocaleString()}</p>
       </div>
 
       <div className="border-t pt-6">
         <div className="flex items-center gap-2 mb-4">
-          <Truck className="h-5 w-5 text-amber-700" />
+          <Truck className="h-5 w-5 text-primary" />
           <h3 className="text-lg font-semibold text-slate-800">Shipping Information</h3>
         </div>
         
@@ -269,7 +269,7 @@ const CheckoutForm = ({ productName, amount }: CheckoutFormProps) => {
       
       <Button 
         type="submit" 
-        className="w-full bg-amber-700 hover:bg-amber-800 text-white py-6 text-lg"
+        className="w-full py-6 text-lg"
         disabled={!stripe || isProcessing || !isShippingComplete()}
         data-testid="button-pay"
       >
@@ -338,7 +338,7 @@ export default function Checkout() {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 text-amber-700 animate-spin mx-auto mb-4" />
+          <Loader2 className="w-12 h-12 text-primary animate-spin mx-auto mb-4" />
           <p className="text-slate-600">Preparing checkout...</p>
         </div>
       </div>

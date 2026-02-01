@@ -63,9 +63,9 @@ export default function MeasurementForm({ onMeasurementsChange, initialMeasureme
           <Ruler className="h-5 w-5 mr-2" />
           Custom Measurements (Optional)
         </CardTitle>
-        <div className="flex items-start p-3 bg-blue-50 rounded-lg border border-blue-200">
-          <Info className="h-4 w-4 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
-          <p className="text-sm text-blue-700">
+        <div className="flex items-start p-3 bg-primary/5 rounded-lg border border-primary/20">
+          <Info className="h-4 w-4 text-primary mr-2 mt-0.5 flex-shrink-0" />
+          <p className="text-sm text-slate-600">
             Providing measurements helps us ensure the perfect fit. All measurements are optional but recommended for custom sizing.
           </p>
         </div>

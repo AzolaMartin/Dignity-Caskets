@@ -79,7 +79,7 @@ export default function Feedback() {
           {allTestimonials.map((testimonial, index) => (
             <Card key={index} className="bg-white" data-testid={`card-testimonial-${index}`}>
               <CardContent className="p-6">
-                <div className="flex text-yellow-400 mb-4">
+                <div className="flex text-primary mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
                     <Star key={i} className="h-5 w-5 fill-current" />
                   ))}

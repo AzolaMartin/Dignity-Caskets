@@ -277,12 +277,12 @@ export default function QuoteForm() {
               </div>
             </div>
 
-            <div className="mt-8 p-4 bg-green-50 rounded-lg border border-green-200">
-              <h5 className="font-semibold text-green-800 mb-2 flex items-center">
-                <Shield className="h-4 w-4 mr-2" />
+            <div className="mt-8 p-4 bg-primary/5 rounded-lg border border-primary/20">
+              <h5 className="font-semibold text-slate-800 mb-2 flex items-center">
+                <Shield className="h-4 w-4 mr-2 text-primary" />
                 Our Promise
               </h5>
-              <p className="text-green-700 text-sm">
+              <p className="text-slate-600 text-sm">
                 Transparent pricing, compassionate service, and guaranteed quality. Your satisfaction and peace of mind are our priority.
               </p>
             </div>
