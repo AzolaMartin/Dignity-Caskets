@@ -15,6 +15,7 @@ import TermsOfService from "@/pages/terms-of-service";
 import OurStory from "@/pages/our-story";
 import MissionVision from "@/pages/mission-vision";
 import Customization from "@/pages/customization";
+import ColorGuide from "@/pages/color-guide";
 import NotFound from "@/pages/not-found";
 import Chatbot from "@/components/chatbot";
 
@@ -33,6 +34,7 @@ function Router() {
       <Route path="/our-story" component={OurStory} />
       <Route path="/mission-vision" component={MissionVision} />
       <Route path="/customization" component={Customization} />
+      <Route path="/color-guide" component={ColorGuide} />
       <Route component={NotFound} />
     </Switch>
   );

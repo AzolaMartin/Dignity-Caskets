@@ -13,7 +13,7 @@ export default function Header() {
     { name: "Home", href: "/" },
     { name: "Catalog", href: "/catalog" },
     { name: "Education", href: "/#education" },
-    { name: "Color Guide", href: "/#colors" },
+    { name: "Color Guide", href: "/color-guide" },
     { name: "Contact", href: "/#contact" },
   ];
 
