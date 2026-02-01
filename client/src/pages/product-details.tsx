@@ -22,6 +22,13 @@ const whiteCasketImages = [
   "/attached_assets/unknown_1769916376109.jpeg",
 ];
 
+const blueCasketImages = [
+  "/attached_assets/Knight_Blue__40946_1765085979207.jpg",
+  "/attached_assets/Gemini_Generated_Image_trisv3trisv3tris_1769973800102.jpeg",
+  "/attached_assets/Gemini_Generated_Image_trisv3trisv3tris_1769973800103.jpeg",
+  "/attached_assets/Gemini_Generated_Image_trisv3trisv3tris_1769973800104.jpeg",
+];
+
 const colorMeanings: Record<string, { name: string; description: string }> = {
   silver: {
     name: "Silver/Gray",
@@ -64,12 +71,15 @@ export default function ProductDetails() {
 
   const isSilverCasket = product?.name?.toLowerCase().includes("silver");
   const isWhiteCasket = product?.name?.toLowerCase().includes("white") && !product?.name?.toLowerCase().includes("rose");
-  const hasGallery = isSilverCasket || isWhiteCasket;
+  const isBlueCasket = product?.name?.toLowerCase().includes("blue");
+  const hasGallery = isSilverCasket || isWhiteCasket || isBlueCasket;
   const displayImages = isSilverCasket 
     ? silverCasketImages 
     : isWhiteCasket 
       ? whiteCasketImages 
-      : (product ? [product.imageUrl] : []);
+      : isBlueCasket
+        ? blueCasketImages
+        : (product ? [product.imageUrl] : []);
   const currentImage = displayImages[selectedImageIndex] || product?.imageUrl;
 
   if (isLoading) {
