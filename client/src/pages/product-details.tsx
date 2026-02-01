@@ -23,7 +23,7 @@ const whiteCasketImages = [
 ];
 
 const blueCasketImages = [
-  "/attached_assets/Knight_Blue__40946_1765085979207.jpg",
+  "/attached_assets/IMG_5713_1751668162062.jpeg",
   "/attached_assets/Gemini_Generated_Image_trisv3trisv3tris_1769973800102.jpeg",
   "/attached_assets/Gemini_Generated_Image_trisv3trisv3tris_1769973800103.jpeg",
   "/attached_assets/Gemini_Generated_Image_trisv3trisv3tris_1769973800104.jpeg",
