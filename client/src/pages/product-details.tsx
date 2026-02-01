@@ -18,7 +18,6 @@ const silverCasketImages = [
 
 const whiteCasketImages = [
   "/attached_assets/Spartan_White__15939_1765086467013.jpg",
-  "/attached_assets/unknown_1769916376090.jpeg",
   "/attached_assets/unknown_1769916376108.jpeg",
   "/attached_assets/unknown_1769916376109.jpeg",
 ];
