@@ -207,7 +207,7 @@ export default function ProductDetails() {
             <Card className="mb-6">
               <CardContent className="p-6">
                 <h3 className="text-xl font-semibold text-slate-800 mb-4">Specifications</h3>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-4 mb-4">
                   <div>
                     <span className="text-slate-600">Material:</span>
                     <span className="ml-2 font-medium">{product.material}</span>
@@ -215,6 +215,14 @@ export default function ProductDetails() {
                   <div>
                     <span className="text-slate-600">Category:</span>
                     <span className="ml-2 font-medium capitalize">{product.category}</span>
+                  </div>
+                </div>
+                <div className="border-t pt-4 space-y-2">
+                  <p className="text-slate-700 font-medium">Fits Standard Burial Vaults</p>
+                  <div className="text-slate-600">
+                    <p>INTERIOR - 78" Length x 23" Width</p>
+                    <p>EXTERIOR - 83" Length x 28.5" Width x 23.5" Height</p>
+                    <p>WEIGHT - 200 Pounds</p>
                   </div>
                 </div>
               </CardContent>
