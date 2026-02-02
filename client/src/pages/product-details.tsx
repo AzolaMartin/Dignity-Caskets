@@ -37,7 +37,7 @@ const blackCasketImages = [
 ];
 
 const copperCasketImages = [
-  "/attached_assets/IMG_3385_1751668123696.jpeg",
+  "/attached_assets/Gemini_Generated_Image_aktu3gaktu3gaktu_1770001633041.png",
   "/attached_assets/Gemini_Generated_Image_gdjlk9gdjlk9gdjl_1769999979486.jpeg",
   "/attached_assets/Gemini_Generated_Image_gdjlk9gdjlk9gdjl_1769999979505.jpeg",
   "/attached_assets/Gemini_Generated_Image_gdjlk9gdjlk9gdjl_1769999979506.jpeg",
