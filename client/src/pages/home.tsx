@@ -33,7 +33,7 @@ const colorGuide = [
   {
     name: "Blue",
     description: "Represents serenity and tranquility. Often chosen to honor veterans or those who served their community.",
-    color: "bg-blue-900",
+    color: "bg-sky-700",
   },
 ];
 
