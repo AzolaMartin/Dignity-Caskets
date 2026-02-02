@@ -119,19 +119,7 @@ export class MemStorage implements IStorage {
         imageUrl: "/attached_assets/AtlasWhite_PinkwithRoseGoldMain_1_1765086338590.webp",
         featured: false,
       },
-      {
-        id: 7,
-        name: "Test Product",
-        description: "Test product for testing purposes",
-        price: "0.50",
-        originalPrice: "1.00",
-        category: "metal",
-        material: "Steel",
-        colors: ["Gray"],
-        imageUrl: "/attached_assets/Knight_Silver__37459_1765086063517.jpg",
-        featured: false,
-      },
-    ];
+          ];
 
     sampleProducts.forEach(product => {
       this.products.set(product.id, product);
