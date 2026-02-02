@@ -29,6 +29,13 @@ const blueCasketImages = [
   "/attached_assets/Gemini_Generated_Image_trisv3trisv3tris_1769973800104.jpeg",
 ];
 
+const blackCasketImages = [
+  "/attached_assets/IMG_4098_1751668021900.jpeg",
+  "/attached_assets/Gemini_Generated_Image_ifngjgifngjgifng_1769999610535.jpeg",
+  "/attached_assets/Gemini_Generated_Image_ifngjgifngjgifng_1769999610551.jpeg",
+  "/attached_assets/Gemini_Generated_Image_ifngjgifngjgifng_1769999610552.jpeg",
+];
+
 const colorMeanings: Record<string, { name: string; description: string }> = {
   silver: {
     name: "Silver/Gray",
@@ -72,14 +79,17 @@ export default function ProductDetails() {
   const isSilverCasket = product?.name?.toLowerCase().includes("silver");
   const isWhiteCasket = product?.name?.toLowerCase().includes("white") && !product?.name?.toLowerCase().includes("rose");
   const isBlueCasket = product?.name?.toLowerCase().includes("blue");
-  const hasGallery = isSilverCasket || isWhiteCasket || isBlueCasket;
+  const isBlackCasket = product?.name?.toLowerCase() === "black";
+  const hasGallery = isSilverCasket || isWhiteCasket || isBlueCasket || isBlackCasket;
   const displayImages = isSilverCasket 
     ? silverCasketImages 
     : isWhiteCasket 
       ? whiteCasketImages 
       : isBlueCasket
         ? blueCasketImages
-        : (product ? [product.imageUrl] : []);
+        : isBlackCasket
+          ? blackCasketImages
+          : (product ? [product.imageUrl] : []);
   const currentImage = displayImages[selectedImageIndex] || product?.imageUrl;
 
   if (isLoading) {
