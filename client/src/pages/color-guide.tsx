@@ -7,7 +7,7 @@ import { ArrowLeft } from "lucide-react";
 
 const colorGuide = [
   {
-    name: "Silver/Gray",
+    name: "Silver",
     description: "Represents dignity, elegance, and sophistication. A timeless choice that conveys respect and honor. Silver caskets are often chosen for their classic beauty and ability to complement any memorial service setting.",
     color: "bg-gray-400",
   },
@@ -22,7 +22,7 @@ const colorGuide = [
     color: "bg-slate-800",
   },
   {
-    name: "Bronze/Copper",
+    name: "Copper",
     description: "Symbolizes timelessness and warmth. These earth tones represent stability and enduring love. Bronze and copper finishes add a sense of permanence and are often chosen to reflect a strong, grounded personality.",
     color: "bg-amber-700",
   },

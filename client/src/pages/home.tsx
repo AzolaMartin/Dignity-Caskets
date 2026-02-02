@@ -11,7 +11,7 @@ import { Search, GraduationCap, DollarSign, Truck, Heart, Star, Shield } from "l
 
 const colorGuide = [
   {
-    name: "Silver/Gray",
+    name: "Silver",
     description: "Represents dignity, elegance, and sophistication. A timeless choice that conveys respect and honor.",
     color: "bg-gray-400",
   },
@@ -26,7 +26,7 @@ const colorGuide = [
     color: "bg-black",
   },
   {
-    name: "Bronze/Copper",
+    name: "Copper",
     description: "Symbolizes timelessness and warmth. These earth tones represent stability and enduring love.",
     color: "bg-amber-700",
   },

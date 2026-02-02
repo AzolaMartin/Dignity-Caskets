@@ -45,7 +45,7 @@ const copperCasketImages = [
 
 const colorMeanings: Record<string, { name: string; description: string }> = {
   silver: {
-    name: "Silver/Gray",
+    name: "Silver",
     description: "Represents dignity, elegance, and sophistication. A timeless choice that conveys respect and honor.",
   },
   white: {
@@ -57,7 +57,7 @@ const colorMeanings: Record<string, { name: string; description: string }> = {
     description: "Represents formality, strength, and respect. A classic choice that conveys solemnity and reverence.",
   },
   copper: {
-    name: "Bronze/Copper",
+    name: "Copper",
     description: "Symbolizes timelessness and warmth. These earth tones represent stability and enduring love.",
   },
   blue: {
