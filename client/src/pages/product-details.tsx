@@ -43,6 +43,13 @@ const copperCasketImages = [
   "/attached_assets/Gemini_Generated_Image_gdjlk9gdjlk9gdjl_1769999979506.jpeg",
 ];
 
+const whiteRoseCasketImages = [
+  "/attached_assets/AtlasWhite_PinkwithRoseGoldMain_1_1765086338590.webp",
+  "/attached_assets/Gemini_Generated_Image_z0vykqz0vykqz0vy_(1)_1770001341229.jpeg",
+  "/attached_assets/Gemini_Generated_Image_z0vykqz0vykqz0vy_(1)_1770001354409.jpeg",
+  "/attached_assets/Gemini_Generated_Image_z0vykqz0vykqz0vy_(1)_1770001370259.jpeg",
+];
+
 const colorMeanings: Record<string, { name: string; description: string }> = {
   silver: {
     name: "Silver",
@@ -84,22 +91,25 @@ export default function ProductDetails() {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
   const isSilverCasket = product?.name?.toLowerCase().includes("silver");
-  const isWhiteCasket = product?.name?.toLowerCase().includes("white") && !product?.name?.toLowerCase().includes("rose");
+  const isWhiteCasket = product?.name?.toLowerCase() === "white";
+  const isWhiteRoseCasket = product?.name?.toLowerCase().includes("white-rose");
   const isBlueCasket = product?.name?.toLowerCase().includes("blue");
   const isBlackCasket = product?.name?.toLowerCase() === "black";
   const isCopperCasket = product?.name?.toLowerCase().includes("copper");
-  const hasGallery = isSilverCasket || isWhiteCasket || isBlueCasket || isBlackCasket || isCopperCasket;
+  const hasGallery = isSilverCasket || isWhiteCasket || isWhiteRoseCasket || isBlueCasket || isBlackCasket || isCopperCasket;
   const displayImages = isSilverCasket 
     ? silverCasketImages 
     : isWhiteCasket 
       ? whiteCasketImages 
-      : isBlueCasket
-        ? blueCasketImages
-        : isBlackCasket
-          ? blackCasketImages
-          : isCopperCasket
-            ? copperCasketImages
-            : (product ? [product.imageUrl] : []);
+      : isWhiteRoseCasket
+        ? whiteRoseCasketImages
+        : isBlueCasket
+          ? blueCasketImages
+          : isBlackCasket
+            ? blackCasketImages
+            : isCopperCasket
+              ? copperCasketImages
+              : (product ? [product.imageUrl] : []);
   const currentImage = displayImages[selectedImageIndex] || product?.imageUrl;
 
   if (isLoading) {
