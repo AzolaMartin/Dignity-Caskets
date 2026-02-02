@@ -61,7 +61,7 @@ const colorMeanings: Record<string, { name: string; description: string }> = {
     description: "Symbolizes timelessness and warmth. These earth tones represent stability and enduring love.",
   },
   blue: {
-    name: "Blue Tones",
+    name: "Blue",
     description: "Represents serenity and tranquility. Often chosen to honor veterans or those who served their community.",
   },
 };

@@ -27,7 +27,7 @@ const colorGuide = [
     color: "bg-amber-700",
   },
   {
-    name: "Blue Tones",
+    name: "Blue",
     description: "Represents serenity and tranquility. Often chosen to honor veterans or those who served their community. Blue caskets evoke feelings of calm and are associated with loyalty, trust, and devotion.",
     color: "bg-blue-900",
   },
