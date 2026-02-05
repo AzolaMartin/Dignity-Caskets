@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { ArrowLeft } from "lucide-react";
-import ftcDocument from "@assets/IMG_2154_1767725343635.png";
+import ftcDocument from "@assets/0EE55CEC-01A8-4F37-94C6-CCF0DC7DD88E_1770327529248.png";
 
 export default function FtcRights() {
   return (
