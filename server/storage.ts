@@ -68,7 +68,7 @@ export class MemStorage implements IStorage {
         category: "metal",
         material: "Steel",
         colors: ["Black", "White"],
-        imageUrl: "/attached_assets/IMG_4098_1751668021900.jpeg",
+        imageUrl: "/attached_assets/Gemini_Generated_Image_ia80fia80fia80fi_1770344697551.png",
         featured: true,
       },
       {
