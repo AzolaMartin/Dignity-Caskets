@@ -37,10 +37,10 @@ const blackCasketImages = [
 ];
 
 const copperCasketImages = [
-  "/attached_assets/Gemini_Generated_Image_aktu3gaktu3gaktu_1770001633041.png",
-  "/attached_assets/Gemini_Generated_Image_gdjlk9gdjlk9gdjl_1769999979486.jpeg",
-  "/attached_assets/Gemini_Generated_Image_gdjlk9gdjlk9gdjl_1769999979505.jpeg",
-  "/attached_assets/Gemini_Generated_Image_gdjlk9gdjlk9gdjl_1769999979506.jpeg",
+  "/attached_assets/Gemini_Generated_Image_oiue2zoiue2zoiue_1770339990082.png",
+  "/attached_assets/Gemini_Generated_Image_mzklyrmzklyrmzkl_1770340004470.jpeg",
+  "/attached_assets/Gemini_Generated_Image_mzklyrmzklyrmzkl_1770340004488.jpeg",
+  "/attached_assets/Gemini_Generated_Image_mzklyrmzklyrmzkl_1770340004489.jpeg",
 ];
 
 const whiteRoseCasketImages = [
