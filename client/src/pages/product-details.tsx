@@ -26,6 +26,7 @@ const blueCasketImages = [
   "/attached_assets/Gemini_Generated_Image_d6z1nhd6z1nhd6z1_1770339784608.png",
   "/attached_assets/Gemini_Generated_Image_gjhantgjhantgjha_1770339798526.jpeg",
   "/attached_assets/Gemini_Generated_Image_gjhantgjhantgjha_1770339798545.jpeg",
+  "/attached_assets/Gemini_Generated_Image_gjhantgjhantgjha_1770339856413.jpeg",
 ];
 
 const blackCasketImages = [
