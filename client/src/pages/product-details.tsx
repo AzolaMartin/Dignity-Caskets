@@ -23,10 +23,9 @@ const whiteCasketImages = [
 ];
 
 const blueCasketImages = [
-  "/attached_assets/IMG_5713_1751668162062.jpeg",
-  "/attached_assets/Gemini_Generated_Image_trisv3trisv3tris_1769973800102.jpeg",
-  "/attached_assets/Gemini_Generated_Image_trisv3trisv3tris_1769973800103.jpeg",
-  "/attached_assets/Gemini_Generated_Image_trisv3trisv3tris_1769973800104.jpeg",
+  "/attached_assets/Gemini_Generated_Image_d6z1nhd6z1nhd6z1_1770339784608.png",
+  "/attached_assets/Gemini_Generated_Image_gjhantgjhantgjha_1770339798526.jpeg",
+  "/attached_assets/Gemini_Generated_Image_gjhantgjhantgjha_1770339798545.jpeg",
 ];
 
 const blackCasketImages = [
