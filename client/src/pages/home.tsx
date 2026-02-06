@@ -86,7 +86,7 @@ export default function Home() {
               </div>
               <div className="lg:pl-8">
                 <img 
-                  src="/attached_assets/H1893__15080_1767726204106.webp" 
+                  src="/attached_assets/Gemini_Generated_Image_z7v8zdz7v8zdz7v8_1770345517741.png" 
                   alt="Elegant memorial casket display" 
                   className="rounded-xl shadow-lg w-full h-auto" 
                 />
