@@ -10,7 +10,7 @@ import { useProduct } from "@/hooks/use-products";
 import { ArrowLeft, Heart, Truck, Shield, Star, CreditCard, Plus, Minus } from "lucide-react";
 
 const silverCasketImages = [
-  "/attached_assets/Knight_Silver__37459_1765086063517.jpg",
+  "/attached_assets/Gemini_Generated_Image_hhrm4mhhrm4mhhrm_1770342959522.png",
   "/attached_assets/Gemini_Generated_Image_vxie6bvxie6bvxie_1769287470746.jpeg",
   "/attached_assets/Gemini_Generated_Image_vxie6bvxie6bvxie_1769287470751.jpeg",
   "/attached_assets/Gemini_Generated_Image_vxie6bvxie6bvxie_1769287470752.jpeg",
