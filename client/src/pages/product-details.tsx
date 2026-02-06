@@ -11,9 +11,9 @@ import { ArrowLeft, Heart, Truck, Shield, Star, CreditCard, Plus, Minus } from "
 
 const silverCasketImages = [
   "/attached_assets/Gemini_Generated_Image_hhrm4mhhrm4mhhrm_1770342959522.png",
-  "/attached_assets/Gemini_Generated_Image_vxie6bvxie6bvxie_1769287470746.jpeg",
-  "/attached_assets/Gemini_Generated_Image_vxie6bvxie6bvxie_1769287470751.jpeg",
-  "/attached_assets/Gemini_Generated_Image_vxie6bvxie6bvxie_1769287470752.jpeg",
+  "/attached_assets/Gemini_Generated_Image_rkk3ahrkk3ahrkk3_(1)_1770343736634.png",
+  "/attached_assets/Gemini_Generated_Image_66xyg466xyg466xy_1770343727182.png",
+  "/attached_assets/Gemini_Generated_Image_rkk3ahrkk3ahrkk3_1770343747156.png",
 ];
 
 const whiteCasketImages = [
