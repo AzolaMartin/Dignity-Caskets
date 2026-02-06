@@ -44,7 +44,7 @@ const copperCasketImages = [
 ];
 
 const whiteRoseCasketImages = [
-  "/attached_assets/AtlasWhite_PinkwithRoseGoldMain_1_1765086338590.webp",
+  "/attached_assets/Gemini_Generated_Image_ybgeylybgeylybge_1770342539531.png",
   "/attached_assets/Gemini_Generated_Image_z0vykqz0vykqz0vy_(1)_1770001341229.jpeg",
   "/attached_assets/Gemini_Generated_Image_z0vykqz0vykqz0vy_(1)_1770001354409.jpeg",
   "/attached_assets/Gemini_Generated_Image_z0vykqz0vykqz0vy_(1)_1770001370259.jpeg",
