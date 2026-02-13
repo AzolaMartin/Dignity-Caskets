@@ -31,9 +31,10 @@ interface ShippingInfo {
 interface CheckoutFormProps {
   productName: string;
   amount: number;
+  productId: string;
 }
 
-const CheckoutForm = ({ productName, amount }: CheckoutFormProps) => {
+const CheckoutForm = ({ productName, amount, productId }: CheckoutFormProps) => {
   const stripe = useStripe();
   const elements = useElements();
   const { toast } = useToast();
@@ -114,6 +115,21 @@ const CheckoutForm = ({ productName, amount }: CheckoutFormProps) => {
       });
       setIsProcessing(false);
     } else if (paymentIntent && paymentIntent.status === "succeeded") {
+      const txKey = `ga_purchase_${paymentIntent.id}`;
+      if (!sessionStorage.getItem(txKey) && typeof window.gtag === 'function') {
+        window.gtag('event', 'purchase', {
+          transaction_id: paymentIntent.id,
+          value: amount,
+          currency: 'USD',
+          items: [{
+            item_name: productName,
+            item_id: productId || '',
+            price: amount,
+            quantity: 1,
+          }],
+        });
+        sessionStorage.setItem(txKey, 'true');
+      }
       setPaymentSuccess(true);
       toast({
         title: "Payment Successful",
@@ -400,7 +416,7 @@ export default function Checkout() {
           </CardHeader>
           <CardContent>
             <Elements stripe={stripePromise} options={{ clientSecret }}>
-              <CheckoutForm productName={productName} amount={amount} />
+              <CheckoutForm productName={productName} amount={amount} productId={productId || ''} />
             </Elements>
           </CardContent>
         </Card>

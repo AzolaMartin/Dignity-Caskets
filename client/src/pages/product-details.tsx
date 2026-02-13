@@ -315,7 +315,23 @@ export default function ProductDetails() {
                 className="w-full"
                 data-testid="button-buy-now"
               >
-                <Link href={`/checkout?productId=${product.id}&quantity=${quantity}`}>
+                <Link 
+                  href={`/checkout?productId=${product.id}&quantity=${quantity}`}
+                  onClick={() => {
+                    if (typeof window.gtag === 'function') {
+                      window.gtag('event', 'begin_checkout', {
+                        currency: 'USD',
+                        value: price * quantity,
+                        items: [{
+                          item_name: product.name,
+                          item_id: product.id.toString(),
+                          price: price,
+                          quantity: quantity,
+                        }],
+                      });
+                    }
+                  }}
+                >
                   <CreditCard className="h-4 w-4 mr-2" />
                   Buy Now - ${(price * quantity).toLocaleString()}
                 </Link>
