@@ -119,6 +119,18 @@ export class MemStorage implements IStorage {
         imageUrl: "/attached_assets/Gemini_Generated_Image_ybgeylybgeylybge_1770342539531.png",
         featured: false,
       },
+      {
+        id: 7,
+        name: "TEST PRODUCT - Do Not Purchase",
+        description: "This is a test product for checkout testing purposes only. Price: $1.00",
+        price: "1.00",
+        originalPrice: "1.00",
+        category: "metal",
+        material: "Steel",
+        colors: ["Silver"],
+        imageUrl: "/attached_assets/Gemini_Generated_Image_hhrm4mhhrm4mhhrm_1770342959522.png",
+        featured: false,
+      },
           ];
 
     sampleProducts.forEach(product => {
