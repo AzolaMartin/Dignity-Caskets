@@ -36,7 +36,7 @@ export default function Catalog() {
           </div>
         ) : products && products.length > 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {products.map((product) => (
+            {products.filter((product) => product.id !== 7).map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
