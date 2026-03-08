@@ -19,6 +19,12 @@ export default function Catalog() {
           </p>
         </div>
 
+        <div className="bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-200 rounded-xl p-5 mb-10 text-center">
+          <p className="text-lg font-semibold text-slate-800">
+            Flexible payments available with Klarna — as low as $463 today!
+          </p>
+        </div>
+
         {/* Products Grid */}
         {isLoading ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
